@@ -1,60 +1,241 @@
-# Gmail Share：信件轉圖片
+<p align="center">
+  <img src="public/icons/icon128.png" width="96" height="96" alt="Gmail Share 圖示">
+</p>
 
-Chrome 擴充功能。在 Gmail 開啟的信件上按「分享成圖片」，就能把信件轉成精美的 PNG，匯出前可以反白任何段落，把它遮成純黑的機密條。
+<h1 align="center">Gmail Share</h1>
+
+<p align="center">
+  把 Gmail 信件轉成精美的圖片，機密段落反白就塗黑。
+</p>
+
+<p align="center">
+  <a href="https://github.com/ivantw829/gmail-share/releases/latest"><img src="https://img.shields.io/github/v/release/ivantw829/gmail-share?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=b8322b" alt="最新版本"></a>
+  <img src="https://img.shields.io/badge/Manifest-V3-3d3929" alt="Manifest V3">
+  <img src="https://img.shields.io/badge/%E8%B3%87%E6%96%99-%E5%8F%AA%E5%9C%A8%E6%9C%AC%E6%A9%9F%E8%99%95%E7%90%86-b8322b" alt="資料只在本機處理">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-3d3929" alt="MIT License"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ivantw829/gmail-share/releases/latest"><b>下載最新版</b></a>
+  ・
+  <a href="https://ivantw829.github.io/gmail-share/"><b>使用教學</b></a>
+  ・
+  <a href="https://github.com/ivantw829/gmail-share/issues">問題回報</a>
+</p>
+
+<p align="center">
+  <img src="docs/assets/screenshot-editor.jpg" alt="Gmail Share 編輯器：紙張主題的信件預覽，主旨、Email、金額、電話與地址都已遮成黑條" width="760">
+</p>
+
+---
+
+Gmail Share 是 Chrome 擴充功能。在 Gmail 開啟的信件上按「分享成圖片」，就會開啟編輯器，把信件排成紙張、深色或仿 Gmail 原樣風格的 PNG。匯出前可以反白任何文字或圖片，把它遮成純黑的機密條，原文也會從圖片中真正移除。不需要註冊帳號，沒有自己的伺服器，信件只在你的瀏覽器裡處理。
+
+> 這是**非官方**的開源專案，與 Google 沒有隸屬或合作關係，也未經 Google 認可。「Gmail」是 Google LLC 的商標，這裡只用來說明本工具適用的網站。
+>
+> **本專案由 Anthropic 的 Claude Opus 5.5 開發。** 作者提供需求，程式碼、介面文字、圖示、文件與測試都由 Claude Opus 5.5 在 Claude Code 中撰寫。詳見[關於這個專案的開發方式](#關於這個專案的開發方式)。
+
+## 目錄
+
+**給使用者**：[為什麼需要](#為什麼需要-gmail-share)・[安裝](#安裝)・[使用方式](#使用方式)・[功能](#功能)・[隱私](#隱私)・[使用限制](#使用限制)・[常見問題](#常見問題)・[問題回報](#問題回報)
+
+**給開發者**：[從原始碼建置與測試](#從原始碼建置與測試)・[發布新版本](#發布新版本)・[運作方式](#運作方式)・[Gmail 改版時最容易壞的地方](#gmail-改版時最容易壞的地方)・[專案結構](#專案結構)・[開發方式](#關於這個專案的開發方式)・[授權](#授權)
+
+## 為什麼需要 Gmail Share
+
+要把一封信給別人看，常見做法是直接截圖，再用修圖軟體把電話、地址或金額塗掉。截圖的版面不好看，塗的時候也容易漏掉，或是塗得不夠黑。
+
+裝了 Gmail Share 之後，流程變成這樣：
+
+1. 在信件上按「分享成圖片」
+2. 挑主題，反白要遮蔽的地方按 <kbd>R</kbd>
+3. 下載 PNG，或直接複製貼到聊天室
+
+## 安裝
+
+目前還沒上架 Chrome 線上應用程式商店，請從 GitHub Releases 下載：
+
+1. 到 [Releases](https://github.com/ivantw829/gmail-share/releases/latest) 下載 `gmail-share-v版本號.zip`，解壓縮到一個不會被刪掉的資料夾
+2. 打開 `chrome://extensions`，開啟右上角「開發人員模式」
+3. 按「載入未封裝項目」，選擇剛才解壓縮出來的資料夾
+4. 重新整理已經開著的 Gmail 分頁，打開任一封信，標頭右側出現「分享成圖片」按鈕就成功了
+
+更新時，下載新版覆蓋同一個資料夾，到 `chrome://extensions` 按 Gmail Share 的重新載入，再重新整理 Gmail。
+
+需要 Google Chrome，只支援 Gmail 網頁版（`mail.google.com`）。
+
+## 使用方式
+
+### 轉成圖片
+
+1. 在 Gmail 打開一封信，按信件標頭右側的「分享成圖片」
+2. 新分頁會開啟編輯器，左邊是預覽，右邊是設定
+3. 選主題（紙張、深色、原樣）與寬度（窄 640、標準 820、寬 1000）
+4. 勾選要顯示的內容：寄件人頭像、Email 地址、收件人、日期、引用的舊信件、底部浮水印
+
+### 遮蔽機密
+
+1. 在預覽中反白要遮蔽的文字或圖片，可以跨段落、跨表格，主旨和寄件人也可以
+2. 按反白處旁邊浮出的「遮蔽」、右側的「遮蔽選取內容」，或鍵盤 <kbd>R</kbd>（也可以用 <kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>）
+3. 想取消就點一下黑條，同一次選取產生的黑條會一起取消。「全部取消」可以一次清掉
+
+### 匯出
+
+- **下載 PNG**：2 倍解析度。檔名預設是信件主旨，主旨裡有遮蔽時改用 `gmail-share_時間`
+- **複製圖片**：複製到剪貼簿，可以直接貼到 LINE、Slack、簡報
 
 ## 功能
 
 - **三種主題**：極簡紙張（襯線字，預設）、深色、仿 Gmail 原樣
-- **三種寬度**：窄 640、標準 820（預設）、寬 1000（匯出為 2 倍解析度）
-- **顯示選項**：寄件人頭像、Email 地址、收件人、日期、引用的舊信件、底部浮水印
-- **遮蔽機密**：在預覽中反白文字（可跨段落、跨表格，主旨與寄件人也可以）或圖片，按「遮蔽」或鍵盤 `R`（也可用 ⌘/Ctrl+Shift+X）。點黑條可以取消
-- **匯出**：下載 PNG，或直接複製圖片到剪貼簿
+- **三種寬度**：窄 640、標準 820（預設）、寬 1000，匯出為 2 倍解析度
+- **反白就遮蔽**：跨段落、跨表格都可以，圖片會整張換成黑色方塊
+- **原文真的被移除**：黑條裡的文字會換成佔位字元，原文只留在編輯器記憶體中，匯出的圖片和預覽的 DOM 都找不到原文
+- **引用的舊信自動收合**：回信底下的引用內容預設隱藏，需要時再勾選顯示
+- **圖片不會破圖**：信件裡的圖片與頭像會先轉存成內嵌資料，抓不到時顯示佔位框
+- **記住偏好**：主題、寬度與顯示選項記在本機，下次直接套用
 
-### 遮蔽的安全性
+## 隱私
 
-遮蔽時，黑條裡的原文會被換成等寬的空白字元，原文只留在編輯器的記憶體中（取消遮蔽時才還原）。所以匯出的圖片與預覽的 DOM 裡都沒有原文，不會因為透明度或字型問題露出來。主旨有遮蔽時，下載檔名也不會用主旨。
+- 信件只在你的瀏覽器裡處理，沒有自己的伺服器，不上傳任何資料
+- 只有在你按下「分享成圖片」時，才會讀取那一封信
+- 信件資料暫存在 `chrome.storage.session`，關閉瀏覽器就清掉，最多保留最近 3 封
+- 權限只有 `storage`、`downloads`、`clipboardWrite`。網站權限用在 Gmail 本身，以及以你的登入狀態讀取信件中的圖片（`*.googleusercontent.com` 等 Google 圖片網域）
 
-## 安裝（開發版）
+## 使用限制
+
+- 只支援 Gmail 網頁版的單封信件，不支援 Gmail App 或其他信箱
+- 收件人只抓得到信件標頭顯示的「寄給」名單，副本（CC）不會出現在圖片上
+- 深色主題會把信件原本的文字與背景顏色統一成主題色，電子報類的排版會變得比較樸素
+- Gmail 的頁面結構不是公開 API，Gmail 改版就可能失效，遇到時請回報
+- 只在 Google Chrome 上開發與測試
+
+## 常見問題
+
+**Q：遮蔽過的內容，有辦法從圖片還原嗎？**
+不行。遮蔽時原文就已經從預覽中換成佔位字元，PNG 是從這個畫面產生的，圖片裡只有黑色方塊。黑條長度大致對應原文長度，如果連字數都不想透露，可以連前後文一起遮。
+
+**Q：信件會被上傳到哪裡嗎？**
+不會。唯一的網路請求是以你的登入狀態讀取信件裡的圖片，和你在 Gmail 看信時載入的是同一批圖片。
+
+**Q：找不到按鈕，或按了沒反應？**
+安裝或更新後要重新整理 Gmail 分頁。還是不行的話，可能是 Gmail 改版了，請到 [Issues](https://github.com/ivantw829/gmail-share/issues) 回報。
+
+**Q：可以一次轉換整串對話嗎？**
+目前每次轉一封。對話串裡每一封展開的信件都有自己的按鈕。
+
+**Q：複製圖片失敗？**
+剪貼簿寫入需要在頁面上實際點擊，而且編輯器分頁要在前景。還是失敗的話，改用「下載 PNG」。
+
+## 問題回報
+
+問題回報、Gmail 改版通報與功能建議，都歡迎到 [GitHub Issues](https://github.com/ivantw829/gmail-share/issues)。回報時請附上 Chrome 版本，以及看到的情況或錯誤訊息。
+
+---
+
+## 技術文件
+
+以下是給開發者與貢獻者的說明。
+
+## 從原始碼建置與測試
+
+需要 Node.js 20 以上。
 
 ```bash
+git clone https://github.com/ivantw829/gmail-share.git
+cd gmail-share
 npm install
-npm run build
+npm run build   # 型別檢查並建置到 dist/
+npm test        # 遮蔽邏輯的單元測試（Vitest + jsdom）
 ```
 
-1. 打開 `chrome://extensions`，開啟右上角「開發人員模式」
-2. 按「載入未封裝項目」，選擇專案中的 `dist/` 資料夾
-3. 重新整理 Gmail，打開任一封信，在信件標頭右側就會看到「分享成圖片」按鈕
-
-開發時可以用 `npm run dev` 熱更新。
-
-## 指令
+建置後在 `chrome://extensions` 用「載入未封裝項目」選擇 `dist/`。開發時可以用 `npm run dev` 熱更新。
 
 | 指令 | 說明 |
-| --- | --- |
+| :--- | :--- |
 | `npm run dev` | 開發模式（熱更新） |
 | `npm run build` | 型別檢查並建置到 `dist/` |
-| `npm test` | 執行遮蔽邏輯的單元測試（Vitest + jsdom） |
+| `npm test` | 執行單元測試 |
+| `npm run zip` | 建置並打包成 `release/gmail-share-v版本號.zip` |
 | `node scripts/gen-icons.mjs` | 重新產生擴充功能圖示 |
+
+### 使用教學網站（`docs/`）
+
+`docs/` 是 GitHub Pages 上的[使用教學](https://ivantw829.github.io/gmail-share/)，純 HTML、CSS、JS，不需要建置。首頁的遮蔽試玩區（`docs/app.js`）是 `src/editor/redact.ts` 的精簡版，改遮蔽行為時兩邊要一起看。頁面右上角的版本標籤要手動更新。
+
+## 發布新版本
+
+1. 用 `npm version patch`（或 `minor`）更新 `package.json` 的版本號，manifest 會自動帶入
+2. 更新 `docs/index.html` 裡的版本標籤
+3. `npm run zip` 產生 `release/gmail-share-v版本號.zip`
+4. 推上 GitHub，建立對應的 Release 並附上 zip
+
+## 運作方式
+
+```
+Gmail 分頁（content script）                 擴充功能頁（編輯器）
+ ├─ 在每封信的標頭注入按鈕                    ├─ 從 storage.session 讀信件資料
+ ├─ 擷取主旨、寄件人、收件人、日期、內文        ├─ DOMPurify 清理內文，套主題渲染
+ ├─ 請 background 把圖片轉成 data URL          ├─ 反白遮蔽、點黑條取消
+ └─ 交給 background 暫存並開啟編輯器          └─ html-to-image 輸出 2 倍 PNG
+background（service worker）：跨網域抓圖、暫存信件資料、開分頁
+```
+
+- **擷取**（`src/content/`）：Gmail 是單頁應用，用 MutationObserver 偵測展開的信件並注入按鈕。內文 clone 後移除「…」展開鈕等雜訊，圖片以 6 個併發請求轉成 data URL
+- **渲染**（`src/editor/render.ts`）：DOMPurify 移除 script、style、表單元素；連結保留外觀但移除 `href`；引用區塊加上 `.quoted` 供隱藏。設定變更只切換 class，不重新渲染，所以遮蔽不會消失
+- **遮蔽**（`src/editor/redact.ts`）：用 TreeWalker 找出選取範圍內的文字節點與圖片，切割後包成 `.redact` span。文字換成「口」（全形）與 `x`（半形）作為佔位字元，原文存在記憶體的 Map 中。不用空白字元當佔位，是因為行尾空白會懸掛到容器外，讓黑條超出版面
+- **匯出**（`src/editor/export.ts`）：`html-to-image` 以 `pixelRatio: 2` 輸出，並把預覽置中用的 `margin` 歸零，否則內容會位移
+
+## Gmail 改版時最容易壞的地方
+
+所有 Gmail 選擇器都集中在 `src/content/gmail-selectors.ts`，每個欄位可以列多個候選，依序嘗試。
+
+| 欄位 | 目前的選擇器 | 壞掉時的症狀 |
+| :--- | :--- | :--- |
+| 單封信件容器 | `div.adn` | 按鈕完全不出現 |
+| 按鈕位置 | `td.acX`、`td.gH`、`div.gK` | 按鈕不出現 |
+| 內文 | `div.a3s` | 按鈕不出現，或提示找不到內文 |
+| 主旨 | `h2.hP` | 主旨顯示「（無主旨）」 |
+| 寄件人 | `span.gD[email]` | 寄件人空白 |
+| 收件人 | `span.hb span.g2[email]` | 沒有「寄給」 |
+| 日期 | `span.g3[title]` | 日期空白 |
+| 頭像 | `img.ajn` | 改顯示名字首字 |
 
 ## 專案結構
 
 ```
 src/
-  content/          Gmail 頁面上的 content script
-    gmail-selectors.ts  Gmail DOM 選擇器（Gmail 改版時只需改這裡）
-    extract.ts          擷取信件欄位、把圖片轉成 data URL
-    index.ts            偵測開信並注入按鈕
-  background/       Service worker：跨網域抓圖、暫存信件資料、開啟編輯器
-  editor/           編輯器頁面
-    render.ts           清理內文（DOMPurify）並渲染版面
-    redact.ts           遮蔽邏輯
-    export.ts           html-to-image 匯出 PNG、下載、複製
-    styles/ themes/     編輯器介面與三種主題樣式
-tests/              單元測試
+  content/              Gmail 頁面上的 content script
+    gmail-selectors.ts    Gmail DOM 選擇器（改版時只需改這裡）
+    extract.ts            擷取信件欄位、把圖片轉成 data URL
+    index.ts              偵測開信並注入按鈕
+  background/index.ts   Service worker：抓圖、暫存信件、開啟編輯器
+  editor/               編輯器頁面
+    render.ts             清理內文並渲染版面
+    redact.ts             遮蔽邏輯
+    export.ts             PNG 匯出、下載、複製
+    styles/ themes/       編輯器介面與三種主題樣式
+  shared/types.ts       共用型別
+tests/                  單元測試
+docs/                   GitHub Pages 使用教學網站
+scripts/
+  gen-icons.mjs         用程式產生紙信封圖示
+  zip.mjs               打包 Release 用的 zip
 ```
 
-## 已知限制
+## 關於這個專案的開發方式
 
-- Gmail 的 class 名稱是混淆過的，Gmail 改版時按鈕可能消失，需要更新 `src/content/gmail-selectors.ts`
-- 收件人只抓得到信件標頭顯示的「寄給」名單，副本（CC）需要展開詳細資料才看得到，目前不處理
-- 深色主題會把信件原本的文字顏色與背景色統一改成主題色，電子報類的花俏排版會變得比較樸素
+這個專案由 **Anthropic 的 Claude Opus 5.5** 開發（模型 ID：`claude-opus-5-5`），透過 Claude Code 完成。
+
+- 作者提供的：需求，包括功能、版面風格、遮蔽方式、版本控制與授權
+- Claude Opus 5.5 完成的：
+  - 架構設計與全部程式碼（manifest、content script、service worker、編輯器）
+  - 三種主題樣式與介面文字
+  - 圖示（用程式繪製，不依賴外部套件）
+  - 遮蔽邏輯的單元測試，以及用模擬 chrome API 在無頭 Chrome 中驗證渲染、遮蔽與 PNG 匯出
+  - README 與使用教學網站
+
+AI 寫的程式碼一樣可能有錯，Gmail 的頁面結構也隨時可能改變。使用前請自行測試，發現問題歡迎回報或直接修正。
+
+## 授權
+
+[MIT License](LICENSE)。可以自由使用、修改、散布，但請保留授權聲明。本軟體依「現狀」提供，不附任何保證。
