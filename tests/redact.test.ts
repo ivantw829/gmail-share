@@ -18,8 +18,8 @@ beforeEach(() => {
 });
 
 describe('maskText', () => {
-  it('全形字換全形空白、半形字換 en space、保留空白', () => {
-    expect(maskText('台北 ab')).toBe('　　   ');
+  it('全形字換成「口」、半形字換成 x、保留空白', () => {
+    expect(maskText('台北 ab')).toBe('口口 xx');
   });
 });
 

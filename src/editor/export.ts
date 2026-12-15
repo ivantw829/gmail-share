@@ -11,6 +11,8 @@ export async function renderPng(frame: HTMLElement): Promise<Blob> {
       cacheBust: false,
       // 避免 html-to-image 嘗試抓 Google 字型等外部樣式
       skipFonts: true,
+      // 預覽用 margin: 0 auto 置中，複製到圖片時要歸零，否則內容會往右偏並被裁切
+      style: { margin: '0' },
     });
     if (!blob) throw new Error('無法產生圖片');
     return blob;

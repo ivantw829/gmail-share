@@ -1,7 +1,7 @@
 /**
  * 遮蔽邏輯：把選取範圍內的文字包成黑條。
  *
- * 安全設計：黑條 span 內的文字會被替換成寬度相近的空白字元，原文只存在
+ * 安全設計：黑條 span 內的文字會被替換成寬度相近的佔位字元，原文只存在
  * 記憶體的 Map 裡（取消遮蔽時還原），因此匯出時 DOM 中根本沒有原文，
  * 不會因為透明度、字型 fallback 或複製文字而外洩。圖片則整張換成黑色方塊。
  */
@@ -9,14 +9,17 @@
 export const REDACT_CLASS = 'redact';
 const IMG_CLASS = 'redact-img';
 
-/** 把原文換成寬度相近、可換行的空白字元 */
+/**
+ * 把原文換成寬度相近的佔位字元（黑底黑字，看不見）。
+ * 不用全形空白等空白字元，因為行尾的空白會「懸掛」到容器外，讓黑條超出版面。
+ */
 export function maskText(text: string): string {
   let out = '';
   for (const ch of text) {
     const cp = ch.codePointAt(0)!;
     if (ch === '\n' || ch === '\t' || ch === ' ') out += ' ';
-    else if (cp >= 0x2e80 || (cp >= 0x1100 && cp <= 0x115f)) out += '　'; // 全形字 → 全形空白
-    else out += ' '; // 半形字 → en space
+    else if (cp >= 0x2e80 || (cp >= 0x1100 && cp <= 0x115f)) out += '口'; // 全形字：漢字之間可自然換行
+    else out += 'x'; // 半形字
   }
   return out;
 }
