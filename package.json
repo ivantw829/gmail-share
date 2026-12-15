@@ -1,0 +1,23 @@
+{
+  "name": "gmail-share",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^3.0.0",
+    "@types/chrome": "^0.3.10",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "dompurify": "^3.5.1",
+    "html-to-image": "^1.11.13"
+  }
+}
