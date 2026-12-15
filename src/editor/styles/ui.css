@@ -39,7 +39,7 @@ body {
 .panel h2 { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: #6b7080; margin: 0 0 10px; }
 .panel section { display: flex; flex-direction: column; }
 
-.themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .themes button {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
   padding: 8px 4px; font: 12px var(--ui-font); color: inherit;
@@ -48,8 +48,6 @@ body {
 .themes button[aria-checked="true"] { border-color: var(--ui-accent); box-shadow: 0 0 0 2px rgb(109 74 255 / .2); }
 .sw { width: 36px; height: 26px; border-radius: 6px; display: block; position: relative; overflow: hidden; }
 .sw::after { content: ""; position: absolute; inset: 6px 7px; border-radius: 2px; }
-.sw-card { background: linear-gradient(135deg, #a78bfa, #60a5fa); }
-.sw-card::after { background: #fff; }
 .sw-dark { background: #0d111b; }
 .sw-dark::after { background: #1a2030; border: 1px solid #2d3447; }
 .sw-paper { background: #ebe4d4; }

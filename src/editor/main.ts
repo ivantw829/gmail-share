@@ -1,6 +1,5 @@
 import './styles/ui.css';
 import './styles/base.css';
-import './themes/card.css';
 import './themes/dark.css';
 import './themes/paper.css';
 import './themes/gmail.css';
@@ -32,12 +31,17 @@ function toast(msg: string, isError = false) {
 }
 
 // ---------- 設定 ----------
-const SETTINGS_KEY = 'settings';
+// v2：移除卡片主題、寬度改為 640／820／1000，舊設定不沿用
+const SETTINGS_KEY = 'settings-v2';
+const THEMES: Settings['theme'][] = ['paper', 'dark', 'gmail'];
+const WIDTHS = [640, 820, 1000];
 let settings: Settings = { ...DEFAULT_SETTINGS };
 
 async function loadSettings() {
   const saved = (await chrome.storage.local.get(SETTINGS_KEY))[SETTINGS_KEY] as Partial<Settings> | undefined;
   settings = { ...DEFAULT_SETTINGS, ...saved };
+  if (!THEMES.includes(settings.theme)) settings.theme = DEFAULT_SETTINGS.theme;
+  if (!WIDTHS.includes(settings.width)) settings.width = DEFAULT_SETTINGS.width;
 }
 
 function syncControls() {

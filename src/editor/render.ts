@@ -2,7 +2,7 @@ import DOMPurify from 'dompurify';
 import type { EmailData, Person } from '../shared/types';
 
 export interface Settings {
-  theme: 'card' | 'dark' | 'paper' | 'gmail';
+  theme: 'paper' | 'dark' | 'gmail';
   width: number;
   showAvatar: boolean;
   showEmail: boolean;
@@ -13,8 +13,8 @@ export interface Settings {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  theme: 'card',
-  width: 640,
+  theme: 'paper',
+  width: 820,
   showAvatar: true,
   showEmail: true,
   showTo: true,
