@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gmail Share：信件轉圖片</title>
+    <link rel="icon" href="/icons/icon48.png" />
+  </head>
+  <body>
+    <main class="stage" id="stage">
+      <div class="frame" id="frame" data-theme="card">
+        <p class="loading">正在載入信件…</p>
+      </div>
+    </main>
+
+    <aside class="panel">
+      <header class="panel-head">
+        <img src="/icons/icon48.png" alt="" width="28" height="28" />
+        <h1>Gmail Share</h1>
+      </header>
+
+      <section>
+        <h2>主題</h2>
+        <div class="themes" id="themes" role="radiogroup" aria-label="主題">
+          <button type="button" data-theme="card"><i class="sw sw-card"></i>卡片</button>
+          <button type="button" data-theme="dark"><i class="sw sw-dark"></i>深色</button>
+          <button type="button" data-theme="paper"><i class="sw sw-paper"></i>紙張</button>
+          <button type="button" data-theme="gmail"><i class="sw sw-gmail"></i>原樣</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>寬度</h2>
+        <div class="seg" id="widths" role="radiogroup" aria-label="寬度">
+          <button type="button" data-width="480">窄</button>
+          <button type="button" data-width="640">標準</button>
+          <button type="button" data-width="820">寬</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>顯示內容</h2>
+        <label class="check"><input type="checkbox" data-opt="showAvatar" />寄件人頭像</label>
+        <label class="check"><input type="checkbox" data-opt="showEmail" />Email 地址</label>
+        <label class="check"><input type="checkbox" data-opt="showTo" />收件人</label>
+        <label class="check"><input type="checkbox" data-opt="showDate" />日期</label>
+        <label class="check"><input type="checkbox" data-opt="showQuote" />引用的舊信件</label>
+        <label class="check"><input type="checkbox" data-opt="showWatermark" />底部浮水印</label>
+      </section>
+
+      <section>
+        <h2>遮蔽機密</h2>
+        <p class="hint">在左側預覽中<strong>反白文字或圖片</strong>，再按「遮蔽」或鍵盤 <kbd>R</kbd>。點一下黑條可取消。</p>
+        <div class="row">
+          <button type="button" class="btn" id="redact-btn" disabled>遮蔽選取內容</button>
+          <button type="button" class="btn ghost" id="clear-btn" disabled>全部取消</button>
+        </div>
+        <p class="hint" id="redact-count">尚未遮蔽任何內容</p>
+      </section>
+
+      <section class="export">
+        <button type="button" class="btn primary" id="download-btn" disabled>下載 PNG</button>
+        <button type="button" class="btn" id="copy-btn" disabled>複製圖片</button>
+      </section>
+    </aside>
+
+    <button type="button" class="float-redact" id="float-redact" hidden>■ 遮蔽</button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

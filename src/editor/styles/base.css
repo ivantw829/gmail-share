@@ -1,0 +1,77 @@
+/* 所有主題共用的版面結構（會出現在匯出圖片中） */
+.frame {
+  --font: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --bg: #fff;
+  --surface: #fff;
+  --text: #1f2330;
+  --muted: #6b7080;
+  --link: #1a5fd0;
+  --border: #e3e6ec;
+  margin: 0 auto;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+.frame *, .frame *::before, .frame *::after { box-sizing: border-box; }
+
+.mail { background: var(--surface); }
+.mail-head { margin-bottom: 24px; }
+.subject { margin: 0 0 18px; font-size: 24px; line-height: 1.4; font-weight: 700; overflow-wrap: anywhere; }
+
+.meta { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 12px; }
+.avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; display: block; }
+.avatar-letter { display: grid; place-items: center; color: #fff; font-size: 18px; font-weight: 600; }
+.who { min-width: 0; line-height: 1.5; }
+.from-name { font-weight: 600; font-size: 15px; }
+.email { color: var(--muted); font-size: 13px; }
+.from { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
+.to { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.to .person-name { color: var(--text); }
+.date { align-self: start; font-size: 13px; color: var(--muted); white-space: nowrap; padding-top: 2px; }
+
+.mail-body { font-size: 15px; line-height: 1.75; overflow-wrap: anywhere; }
+.mail-body * { max-width: 100%; }
+.mail-body img { height: auto; }
+.mail-body table { border-collapse: collapse; }
+.mail-body p { margin: 0 0 .9em; }
+.mail-body blockquote, .mail-body .quoted { margin: 1em 0 0; padding-left: 12px; border-left: 3px solid var(--border); color: var(--muted); }
+.mail-body .link { color: var(--link); text-decoration: underline; }
+.img-placeholder {
+  display: inline-block; padding: 14px 18px; font-size: 12px; color: var(--muted);
+  border: 1px dashed var(--border); border-radius: 6px;
+}
+
+.watermark { display: none; margin-top: 18px; text-align: center; font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+
+/* 顯示選項 */
+.hide-avatar .avatar { display: none; }
+.hide-avatar .meta { grid-template-columns: 1fr auto; }
+.hide-email .email { display: none; }
+.hide-to .to { display: none; }
+.hide-date .date { display: none; }
+.hide-quote .quoted { display: none; }
+.show-watermark .watermark { display: block; }
+
+/* 遮蔽：純黑機密條。原文已不在 DOM 中，這裡只是畫出黑色方塊 */
+.frame .redact {
+  background: #000 !important;
+  color: #000 !important;
+  border-radius: 2px;
+  padding: 0 1px;
+  white-space: pre-wrap;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  text-decoration: none !important;
+}
+.frame .redact-img {
+  display: inline-block;
+  vertical-align: middle;
+  background: #000 !important;
+  border-radius: 3px;
+}
+.frame:not(.exporting) .redact,
+.frame:not(.exporting) .redact-img { cursor: pointer; }
+.frame:not(.exporting) .redact:hover,
+.frame:not(.exporting) .redact-img:hover { outline: 2px solid #ff4d4f; outline-offset: 1px; }
+.frame:not(.exporting) .mail ::selection { background: rgb(255 77 79 / .3); }

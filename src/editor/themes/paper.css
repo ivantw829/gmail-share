@@ -1,0 +1,23 @@
+/* 極簡紙張：米白信紙、襯線字 */
+.frame[data-theme="paper"] {
+  --font: "Noto Serif TC", "Songti TC", "Source Han Serif TC", "PMingLiU", Georgia, serif;
+  --bg: #ebe4d4;
+  --surface: #fbf8f1;
+  --text: #2b2620;
+  --muted: #857a6a;
+  --link: #7a4b1c;
+  --border: #ddd3bf;
+  padding: 44px 40px;
+}
+.frame[data-theme="paper"] .mail {
+  padding: 48px 46px 42px;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 0 #d9cfba, 0 14px 30px rgb(80 60 30 / .12);
+}
+.frame[data-theme="paper"] .subject { text-align: center; font-size: 26px; font-weight: 600; letter-spacing: .04em; }
+.frame[data-theme="paper"] .mail-head {
+  padding-bottom: 22px;
+  border-bottom: 3px double var(--border);
+}
+.frame[data-theme="paper"] .avatar { filter: grayscale(.4) sepia(.25); }
+.frame[data-theme="paper"] .mail-body { font-size: 16px; line-height: 1.9; }

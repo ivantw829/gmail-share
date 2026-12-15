@@ -1,0 +1,17 @@
+/* 仿 Gmail 原樣：乾淨的信件閱讀畫面 */
+.frame[data-theme="gmail"] {
+  --font: "Google Sans", Roboto, -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --bg: #f6f8fc;
+  --text: #1f1f1f;
+  --muted: #5e5e5e;
+  --link: #0b57d0;
+  --border: #e0e3e8;
+  padding: 20px;
+}
+.frame[data-theme="gmail"] .mail { padding: 24px 28px 28px; border-radius: 16px; }
+.frame[data-theme="gmail"] .subject { font-size: 22px; font-weight: 400; margin-bottom: 20px; }
+.frame[data-theme="gmail"] .avatar { width: 40px; height: 40px; }
+.frame[data-theme="gmail"] .from-name { font-size: 14px; font-weight: 700; }
+.frame[data-theme="gmail"] .email { font-size: 12px; }
+.frame[data-theme="gmail"] .to, .frame[data-theme="gmail"] .date { font-size: 12px; }
+.frame[data-theme="gmail"] .mail-body { font-size: 14px; line-height: 1.6; color: #222; }
