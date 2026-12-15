@@ -165,7 +165,7 @@ npm test        # 遮蔽邏輯的單元測試（Vitest + jsdom）
 ## 發布新版本
 
 1. 用 `npm version patch`（或 `minor`）更新 `package.json` 的版本號，manifest 會自動帶入
-2. 更新 `docs/index.html` 裡的版本標籤
+2. 更新 `docs/index.html` 與 `docs/changelog/index.html` 裡的版本標籤，並在 `docs/changelog/index.html` 最上面加上新版本的更新內容（記得把「最新」標籤移到新版本）
 3. `npm run zip` 產生 `release/gmail-share-v版本號.zip`
 4. 推上 GitHub，建立對應的 Release 並附上 zip
 

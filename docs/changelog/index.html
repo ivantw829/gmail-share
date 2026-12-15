@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>更新紀錄 — Gmail Share</title>
+  <meta name="description" content="Gmail Share 每個版本新增、改善與修正的內容，從 0.1.0 開始整理。">
+  <meta name="author" content="ivantw829">
+  <link rel="canonical" href="https://ivantw829.github.io/gmail-share/changelog/">
+
+  <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon32.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="../assets/icon128.png">
+  <link rel="apple-touch-icon" href="../assets/icon128.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ivantw829.github.io/gmail-share/changelog/">
+  <meta property="og:site_name" content="Gmail Share">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="Gmail Share 更新紀錄">
+  <meta property="og:description" content="Gmail Share 每個版本新增、改善與修正的內容。">
+  <meta property="og:image" content="https://ivantw829.github.io/gmail-share/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gmail Share：Gmail 信件一鍵轉成圖片，機密段落反白就塗黑。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gmail Share 更新紀錄">
+  <meta name="twitter:description" content="Gmail Share 每個版本新增、改善與修正的內容。">
+  <meta name="twitter:image" content="https://ivantw829.github.io/gmail-share/assets/og-image.png">
+
+  <link rel="stylesheet" href="../styles.css">
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem('gmail-share-docs-theme');
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳至主要內容</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../" class="brand" aria-label="Gmail Share 首頁">
+        <img src="../assets/icon32.png" alt="" width="28" height="28">
+        <span>Gmail Share</span>
+        <span class="version-tag">v0.2.1</span>
+      </a>
+
+      <nav aria-label="主要導覽">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../#how-it-works">使用流程</a></li>
+          <li><a href="../#features">功能特色</a></li>
+          <li><a href="../#install">安裝教學</a></li>
+          <li><a href="../#privacy">隱私安全</a></li>
+          <li><a href="../#faq">常見問題</a></li>
+          <li class="nav-changelog"><a href="./" aria-current="page">更新紀錄</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com/ivantw829/gmail-share" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub 專案頁面" title="GitHub">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="切換深淺色主題" title="切換主題">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <button type="button" id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="開啟選單" aria-expanded="false" aria-controls="nav-links">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 更新紀錄：最新的版本放最上面。發布新版本時，同時更新這一頁與首頁的版本標籤。 -->
+    <section class="section changelog">
+      <div class="container section-grid">
+        <div class="section-header">
+          <span class="section-kicker">Changelog</span>
+          <h1>更新紀錄</h1>
+          <p>Gmail Share 每個版本新增和修正了哪些東西。想知道自己用的是哪一版，可以到 <code>chrome://extensions</code> 看擴充功能名稱下方的版本號。</p>
+          <p class="changelog-note">0.2.1 是第一個公開發布的版本，更早的版本只在開發期間使用，一併列出來供參考。</p>
+          <a href="../" class="btn btn-secondary">回到說明首頁</a>
+        </div>
+
+        <div class="section-body">
+          <article class="release" id="v0.2.1">
+            <h2 class="release-version"><a href="#v0.2.1">v0.2.1</a></h2>
+            <time class="release-date" datetime="2026-12-15">2026 年 12 月 15 日</time>
+            <span class="release-latest">最新</span>
+            <ul class="release-list">
+              <li><span class="release-kind kind-new">新功能</span><p>第一個公開版本，可以到 <a href="https://github.com/ivantw829/gmail-share/releases/tag/v0.2.1" target="_blank" rel="noopener noreferrer">GitHub Releases</a> 下載。</p></li>
+              <li><span class="release-kind kind-improved">改善</span><p>擴充功能圖示重新設計成紙信封加紅色封蠟，帶有紙張紋理、折邊明暗與封蠟的立體光影；另外補上 32px 的圖示，在工具列和擴充功能頁面上更清楚。</p></li>
+            </ul>
+          </article>
+
+          <article class="release" id="v0.2.0">
+            <h2 class="release-version"><a href="#v0.2.0">v0.2.0</a></h2>
+            <time class="release-date" datetime="2026-12-15">2026 年 12 月 15 日</time>
+            <ul class="release-list">
+              <li><span class="release-kind kind-improved">改善</span><p>移除卡片主題，剩下紙張、深色與仿 Gmail 原樣三種，預設改為紙張。</p></li>
+              <li><span class="release-kind kind-improved">改善</span><p>寬度改成窄 640、標準 820、寬 1000 三種，預設為標準 820。</p></li>
+              <li><span class="release-kind kind-note">注意</span><p>主題與寬度的設定改存到新的位置，之前選過的設定不會沿用，第一次打開會回到預設值。</p></li>
+            </ul>
+          </article>
+
+          <article class="release" id="v0.1.1">
+            <h2 class="release-version"><a href="#v0.1.1">v0.1.1</a></h2>
+            <time class="release-date" datetime="2026-12-15">2026 年 12 月 15 日</time>
+            <ul class="release-list">
+              <li><span class="release-kind kind-fixed">修正</span><p>瀏覽器視窗比較寬時，匯出的圖片內容會往右偏，右側被裁掉。</p></li>
+              <li><span class="release-kind kind-fixed">修正</span><p>遮蔽的黑條落在行尾時，有時會超出信件版面。</p></li>
+            </ul>
+          </article>
+
+          <article class="release" id="v0.1.0">
+            <h2 class="release-version"><a href="#v0.1.0">v0.1.0</a></h2>
+            <time class="release-date" datetime="2026-12-15">2026 年 12 月 15 日</time>
+            <ul class="release-list">
+              <li><span class="release-kind kind-new">新功能</span><p>在 Gmail 網頁版每封展開的信件標頭加上「分享成圖片」按鈕，按下後在新分頁打開編輯器。</p></li>
+              <li><span class="release-kind kind-new">新功能</span><p>編輯器提供卡片、深色、紙張、仿 Gmail 四種主題，以及三種寬度。</p></li>
+              <li><span class="release-kind kind-new">新功能</span><p>反白文字或圖片就能遮成純黑機密條，原文會從畫面中移除，匯出的圖片裡不會留下原文。</p></li>
+              <li><span class="release-kind kind-new">新功能</span><p>以 2 倍解析度匯出 PNG，可以下載，也可以直接複製到剪貼簿。</p></li>
+              <li><span class="release-kind kind-new">新功能</span><p>轉換中的信件只暫存在瀏覽器的工作階段儲存空間，最多保留最近 3 封，關閉瀏覽器就會清除。</p></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band cta-band">
+      <div class="container">
+        <h2>想追蹤新版本？</h2>
+        <p>到 GitHub 按「Watch」並選擇只接收 Releases，有新版本時就會收到通知。覺得好用的話，也歡迎贊助作者。</p>
+        <div class="cta-row">
+          <a href="https://github.com/ivantw829/gmail-share/releases" class="btn btn-primary" target="_blank" rel="noopener noreferrer">前往 GitHub Releases</a>
+          <a href="https://me.asdtw.org/sponsor" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">贊助作者</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Gmail Share</strong>：Gmail 信件轉圖片、反白遮蔽機密</span>
+      <nav class="footer-links" aria-label="頁尾連結">
+        <a href="https://github.com/ivantw829/gmail-share" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/ivantw829/gmail-share/releases" target="_blank" rel="noopener noreferrer">版本下載</a>
+        <a href="./" aria-current="page">更新紀錄</a>
+        <a href="https://github.com/ivantw829/gmail-share/issues" target="_blank" rel="noopener noreferrer">問題回報</a>
+        <a href="https://github.com/ivantw829/gmail-share/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 授權</a>
+        <a href="https://me.asdtw.org/sponsor" target="_blank" rel="noopener noreferrer">贊助作者</a>
+      </nav>
+      <p class="footer-note">以 MIT 授權開源，依「現狀」提供，不附任何保證。非官方工具，與 Google 無關；Gmail 是 Google LLC 的商標。</p>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>
