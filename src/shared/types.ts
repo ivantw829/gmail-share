@@ -13,8 +13,6 @@ export interface EmailData {
   avatar: string;
   /** 原始內文 HTML（編輯器端再清理） */
   bodyHtml: string;
-  /** 來源網址，僅供記錄 */
-  sourceUrl: string;
 }
 
 export type Message =

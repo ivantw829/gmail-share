@@ -1,4 +1,5 @@
 import { STORAGE_PREFIX, type FetchImageResult, type Message } from '../shared/types';
+import { MAX_IMAGE_BYTES, fitWidth, isAllowedImageUrl } from './images';
 
 async function blobToDataUrl(blob: Blob): Promise<string> {
   const buf = new Uint8Array(await blob.arrayBuffer());
@@ -10,13 +11,35 @@ async function blobToDataUrl(blob: Blob): Promise<string> {
   return `data:${blob.type || 'image/png'};base64,${btoa(bin)}`;
 }
 
+/** 太寬或太大的圖片先縮小，匯出時看不出差別，但能避免信件超過暫存上限 */
+async function shrink(blob: Blob): Promise<Blob> {
+  if (blob.type === 'image/svg+xml') return blob;
+  let bmp: ImageBitmap;
+  try {
+    bmp = await createImageBitmap(blob);
+  } catch {
+    return blob; // 解不開的格式就保留原檔
+  }
+  try {
+    const size = fitWidth(bmp.width, bmp.height);
+    if (size.width === bmp.width && blob.size <= MAX_IMAGE_BYTES) return blob;
+    const canvas = new OffscreenCanvas(size.width, size.height);
+    canvas.getContext('2d')!.drawImage(bmp, 0, 0, size.width, size.height);
+    const out = await canvas.convertToBlob({ type: 'image/webp', quality: 0.9 });
+    return out.size < blob.size ? out : blob;
+  } finally {
+    bmp.close();
+  }
+}
+
 async function fetchImage(url: string): Promise<FetchImageResult> {
+  if (!isAllowedImageUrl(url)) return { ok: false };
   try {
     const res = await fetch(url, { credentials: 'include' });
     if (!res.ok) return { ok: false };
     const blob = await res.blob();
     if (!blob.type.startsWith('image/')) return { ok: false };
-    return { ok: true, dataUrl: await blobToDataUrl(blob) };
+    return { ok: true, dataUrl: await blobToDataUrl(await shrink(blob)) };
   } catch {
     return { ok: false };
   }
@@ -36,7 +59,11 @@ async function storeEmail(data: unknown): Promise<string> {
     await chrome.storage.session.set({ [key]: data });
   } catch {
     await chrome.storage.session.remove(old);
-    await chrome.storage.session.set({ [key]: data });
+    try {
+      await chrome.storage.session.set({ [key]: data });
+    } catch {
+      throw new Error('這封信的圖片太多或太大，超過瀏覽器的暫存上限（10 MB），無法轉換。');
+    }
   }
   return key;
 }
@@ -53,7 +80,7 @@ chrome.runtime.onMessage.addListener((msg: Message, sender, sendResponse) => {
         return chrome.tabs.create({ url, index: (sender.tab?.index ?? 0) + 1 });
       })
       .then(() => sendResponse({ ok: true }))
-      .catch((err) => sendResponse({ ok: false, error: String(err) }));
+      .catch((err) => sendResponse({ ok: false, error: err instanceof Error ? err.message : String(err) }));
     return true;
   }
   return false;

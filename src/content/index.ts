@@ -2,7 +2,7 @@ import type { Message } from '../shared/types';
 import { extractEmail } from './extract';
 import { SEL, q, qa } from './gmail-selectors';
 
-const MARK = 'data-gms-injected';
+const THROTTLE_MS = 300;
 
 const ICON = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 16H5V5h14v14ZM7 8h10v2H7V8Zm0 4h10v2H7v-2Z"/></svg>`;
 
@@ -15,6 +15,7 @@ function injectStyle() {
       border:1px solid #c4c7c5;border-radius:16px;background:#fff;color:#1f1f1f;
       font:500 13px/1.2 "Google Sans",Roboto,sans-serif;cursor:pointer;white-space:nowrap;vertical-align:middle}
     .gms-btn:hover{background:#f1f3f4}
+    .gms-btn:focus-visible{outline:2px solid #b8322b;outline-offset:2px}
     .gms-btn[disabled]{opacity:.6;cursor:progress}
   `;
   document.head.appendChild(style);
@@ -52,18 +53,22 @@ function makeButton(message: HTMLElement): HTMLButtonElement {
 
 function scan() {
   for (const message of qa(document, SEL.message)) {
-    if (message.hasAttribute(MARK)) continue;
+    if (message.querySelector('.gms-btn')) continue; // Gmail 重繪標頭後按鈕會消失，需要補回
     const area = q(message, SEL.actionArea);
     if (!area || !q(message, SEL.body)) continue; // 尚未完整載入，下次再試
-    message.setAttribute(MARK, '1');
     area.prepend(makeButton(message));
   }
 }
 
-let timer: number | undefined;
+/** Gmail 的頁面幾乎一直在變動，用節流而不是防抖，才不會一直往後延 */
+let pending = false;
 function schedule() {
-  clearTimeout(timer);
-  timer = window.setTimeout(scan, 300);
+  if (pending) return;
+  pending = true;
+  setTimeout(() => {
+    pending = false;
+    scan();
+  }, THROTTLE_MS);
 }
 
 injectStyle();

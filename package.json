@@ -21,6 +21,9 @@
     "dompurify": "^3.5.1",
     "html-to-image": "^1.11.13"
   },
+  "overrides": {
+    "node-html-parser": "^9.0.22"
+  },
   "license": "MIT",
   "description": "把 Gmail 信件轉成精美可分享的 PNG，並可遮蔽機密段落的 Chrome 擴充功能",
   "repository": {

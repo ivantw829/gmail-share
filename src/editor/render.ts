@@ -23,7 +23,7 @@ export const DEFAULT_SETTINGS: Settings = {
   showWatermark: false,
 };
 
-/** 各家郵件軟體的引用區塊 */
+/** 各家郵件軟體的引用區塊。Gmail 會在 id 前面加上前綴，所以用結尾比對 */
 const QUOTE_SELECTORS = [
   '.gmail_quote',
   '.gmail_extra',
@@ -31,8 +31,9 @@ const QUOTE_SELECTORS = [
   'blockquote[type="cite"]',
   '.moz-cite-prefix',
   '.yahoo_quoted',
-  '#divRplyFwdMsg',
-  '#appendonsend ~ *',
+  '[id$="divRplyFwdMsg"]',
+  '[id$="divRplyFwdMsg"] ~ *',
+  '[id$="appendonsend"] ~ *',
 ].join(',');
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string): HTMLElementTagNameMap[K] {
@@ -65,29 +66,57 @@ function personNode(p: Person): HTMLElement {
   return span;
 }
 
+/**
+ * 清理內文。除了安全性，也要確保遮蔽後 DOM 裡不會殘留原文：
+ * Gmail 的連結會在 title 與 data-saferedirecturl 重複一次網址，人名會帶 data-hovercard-id，所以一律移除。
+ */
 function sanitizeBody(html: string): DocumentFragment {
   const frag =
     DOMPurify.sanitize(html, {
-    RETURN_DOM_FRAGMENT: true,
-    FORBID_TAGS: ['style', 'script', 'iframe', 'form', 'input', 'button', 'textarea', 'select', 'link', 'meta', 'base'],
-    FORBID_ATTR: ['id', 'onclick', 'tabindex', 'contenteditable'],
+      RETURN_DOM_FRAGMENT: true,
+      USE_PROFILES: { html: true },
+      ALLOW_DATA_ATTR: false,
+      ALLOW_ARIA_ATTR: false,
+      FORBID_TAGS: [
+        'style', 'form', 'input', 'button', 'textarea', 'select', 'option', 'datalist',
+        'source', 'video', 'audio', 'track', 'map', 'area', 'dialog',
+      ],
+      FORBID_ATTR: [
+        'href', 'title', 'background', 'srcset', 'cite', 'name', 'summary', 'usemap',
+        'tabindex', 'contenteditable', 'popover', 'loading',
+      ],
     }) ?? document.createDocumentFragment();
 
-  frag.querySelectorAll(QUOTE_SELECTORS).forEach((q) => q.classList.add('quoted'));
+  const quotes = frag.querySelectorAll(QUOTE_SELECTORS);
 
-  // 載入失敗的圖片換成佔位框，避免匯出出現破圖
-  frag.querySelectorAll('img[data-gms-broken], img:not([src])').forEach((img) => {
-    const ph = el('span', 'img-placeholder', '圖片無法載入');
-    img.replaceWith(ph);
+  // 信件的 <style> 已移除，class 與 id 不再有作用，留著反而會撞到編輯器自己的樣式名稱
+  frag.querySelectorAll('[class], [id]').forEach((e) => {
+    e.removeAttribute('class');
+    e.removeAttribute('id');
   });
+  quotes.forEach((q) => q.classList.add('quoted'));
+  frag.querySelectorAll('a').forEach((a) => a.classList.add('link'));
 
-  // 連結保留外觀但不可點擊，避免反白時誤觸
-  frag.querySelectorAll('a').forEach((a) => {
-    a.removeAttribute('href');
-    a.removeAttribute('target');
-    a.classList.add('link');
+  // 只留已經內嵌的圖片，載入失敗的換成佔位框，避免破圖或對外連線
+  frag.querySelectorAll('img').forEach((img) => {
+    if (img.getAttribute('src')?.startsWith('data:image/')) img.draggable = false; // 拖曳圖片時改為選取
+    else img.replaceWith(el('span', 'img-placeholder', '圖片無法載入'));
+  });
+  frag.querySelectorAll<HTMLElement>('[style*="url(" i]').forEach(({ style }) => {
+    for (const prop of [...style]) {
+      const urls = style.getPropertyValue(prop).match(/url\(\s*["']?[^)]{0,11}/gi) ?? [];
+      if (!urls.every((u) => /^url\(\s*["']?data:image\//i.test(u))) style.removeProperty(prop);
+    }
   });
   return frag;
+}
+
+/** 轉寄信的內容整段都在引用區塊裡，隱藏引用會變成空白信件 */
+export function isOnlyQuoted(mail: HTMLElement): boolean {
+  const body = mail.querySelector('.mail-body')!.cloneNode(true) as HTMLElement;
+  if (!body.querySelector('.quoted')) return false;
+  body.querySelectorAll('.quoted').forEach((q) => q.remove());
+  return !body.textContent?.trim() && !body.querySelector('img');
 }
 
 /** 渲染信件，回傳可遮蔽的根節點 */
