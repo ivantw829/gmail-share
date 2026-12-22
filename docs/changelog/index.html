@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>更新紀錄 — Gmail Share</title>
+  <title>更新紀錄｜Gmail Share</title>
   <meta name="description" content="Gmail Share 每個版本新增、改善與修正的內容，從 0.1.0 開始整理。">
   <meta name="author" content="ivantw829">
   <link rel="canonical" href="https://ivantw829.github.io/gmail-share/changelog/">
@@ -36,7 +36,8 @@
 
   <script>
     (function () {
-      var saved = localStorage.getItem('gmail-share-docs-theme');
+      var saved = null;
+      try { saved = localStorage.getItem('gmail-share-docs-theme'); } catch (e) {}
       var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     })();
@@ -50,7 +51,7 @@
       <a href="../" class="brand" aria-label="Gmail Share 首頁">
         <img src="../assets/icon32.png" alt="" width="28" height="28">
         <span>Gmail Share</span>
-        <span class="version-tag">v0.2.1</span>
+        <span class="version-tag">v0.3.0</span>
       </a>
 
       <nav aria-label="主要導覽">
@@ -83,7 +84,6 @@
     <section class="section changelog">
       <div class="container section-grid">
         <div class="section-header">
-          <span class="section-kicker">Changelog</span>
           <h1>更新紀錄</h1>
           <p>Gmail Share 每個版本新增和修正了哪些東西。想知道自己用的是哪一版，可以到 <code>chrome://extensions</code> 看擴充功能名稱下方的版本號。</p>
           <p class="changelog-note">0.2.1 是第一個公開發布的版本，更早的版本只在開發期間使用，一併列出來供參考。</p>
@@ -91,13 +91,33 @@
         </div>
 
         <div class="section-body">
+          <article class="release" id="v0.3.0">
+            <h2 class="release-version"><a href="#v0.3.0">v0.3.0</a></h2>
+            <time class="release-date" datetime="2026-12-22">2026 年 12 月 22 日</time>
+            <span class="release-latest">最新</span>
+            <ul class="release-list">
+              <li><span class="release-kind kind-new">新功能</span><p>可以找出可能的個資，包括電話、Email、身分證字號、信用卡號、帳號、地址和金額，先標示出來，確認後才遮蔽。</p></li>
+              <li><span class="release-kind kind-new">新功能</span><p>遮蔽一處之後，可以把信中其他相同的文字一起遮住。</p></li>
+              <li><span class="release-kind kind-new">新功能</span><p>遮蔽可以復原與重做，快速鍵是 <kbd>⌘Z</kbd>／<kbd>Ctrl+Z</kbd>，加上 <kbd>Shift</kbd> 是重做。</p></li>
+              <li><span class="release-kind kind-new">新功能</span><p>長信可以分成多張匯出，切點會避開文字和圖片。</p></li>
+              <li><span class="release-kind kind-improved">改善</span><p>編輯器改成和圖示一致的紙張與封蠟配色，支援深色介面，也能用鍵盤操作。</p></li>
+              <li><span class="release-kind kind-improved">改善</span><p>縮小網站權限，不再要求整個 <code>google.com</code>。編輯器頁面也加上限制，對外的連線請求會由 Chrome 擋下。</p></li>
+              <li><span class="release-kind kind-improved">改善</span><p>點一下圖片就能選取並遮蔽，寄件人名字被遮蔽時，頭像上的字也會一起拿掉。</p></li>
+              <li><span class="release-kind kind-fixed">修正</span><p>遮蔽連結或人名後，頁面的隱藏屬性裡仍留有原文。匯出的圖片不受影響。</p></li>
+              <li><span class="release-kind kind-fixed">修正</span><p>選取範圍超出信件時（例如連點三下選取最後一段），無法遮蔽。</p></li>
+              <li><span class="release-kind kind-fixed">修正</span><p>很長的信匯出後會縮小而變模糊，現在會自動分成多張。</p></li>
+              <li><span class="release-kind kind-fixed">修正</span><p>匯出的文字比預覽略小，換行位置可能和預覽不同。</p></li>
+              <li><span class="release-kind kind-fixed">修正</span><p>轉寄信的內容都在引用區塊裡，預設會變成空白，現在會自動顯示。</p></li>
+              <li><span class="release-kind kind-fixed">修正</span><p>Gmail 重新繪製信件標頭後，「分享成圖片」按鈕會消失。</p></li>
+            </ul>
+          </article>
+
           <article class="release" id="v0.2.1">
             <h2 class="release-version"><a href="#v0.2.1">v0.2.1</a></h2>
             <time class="release-date" datetime="2026-12-15">2026 年 12 月 15 日</time>
-            <span class="release-latest">最新</span>
             <ul class="release-list">
               <li><span class="release-kind kind-new">新功能</span><p>第一個公開版本，可以到 <a href="https://github.com/ivantw829/gmail-share/releases/tag/v0.2.1" target="_blank" rel="noopener noreferrer">GitHub Releases</a> 下載。</p></li>
-              <li><span class="release-kind kind-improved">改善</span><p>擴充功能圖示重新設計成紙信封加紅色封蠟，帶有紙張紋理、折邊明暗與封蠟的立體光影；另外補上 32px 的圖示，在工具列和擴充功能頁面上更清楚。</p></li>
+              <li><span class="release-kind kind-improved">改善</span><p>擴充功能圖示重新設計成紙信封加紅色封蠟，帶有紙張紋理、折邊明暗與封蠟的立體光影，另外補上 32px 的圖示，在工具列和擴充功能頁面上更清楚。</p></li>
             </ul>
           </article>
 
@@ -158,7 +178,7 @@
         <a href="https://github.com/ivantw829/gmail-share/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 授權</a>
         <a href="https://me.asdtw.org/sponsor" target="_blank" rel="noopener noreferrer">贊助作者</a>
       </nav>
-      <p class="footer-note">以 MIT 授權開源，依「現狀」提供，不附任何保證。非官方工具，與 Google 無關；Gmail 是 Google LLC 的商標。</p>
+      <p class="footer-note">以 MIT 授權開源，依「現狀」提供，不附任何保證。非官方工具，與 Google 無關，Gmail 是 Google LLC 的商標。</p>
     </div>
   </footer>
 

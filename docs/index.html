@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Gmail Share — 把 Gmail 信件轉成精美圖片、反白就能遮蔽機密的 Chrome 擴充功能</title>
-  <meta name="description" content="在 Gmail 信件上按一下，就能轉成紙張、深色或原樣風格的高解析 PNG。反白任何文字或圖片即可塗成純黑機密條，原文會從畫面中移除。資料不離開你的電腦，MIT 開源。">
+  <title>Gmail Share：把 Gmail 信件轉成圖片並遮蔽個資的 Chrome 擴充功能</title>
+  <meta name="description" content="在 Gmail 信件上按一下，就能轉成紙張、深色或原樣風格的高解析 PNG。反白文字就能塗成黑條，也能自動找出電話、地址等個資。資料不離開你的電腦，MIT 開源。">
   <meta name="keywords" content="Gmail Share, Gmail 截圖, 信件轉圖片, 遮蔽個資, 塗黑, Chrome 擴充功能, 開源">
   <meta name="author" content="ivantw829">
   <link rel="canonical" href="https://ivantw829.github.io/gmail-share/">
@@ -21,7 +21,7 @@
   <meta property="og:url" content="https://ivantw829.github.io/gmail-share/">
   <meta property="og:site_name" content="Gmail Share">
   <meta property="og:locale" content="zh_TW">
-  <meta property="og:title" content="Gmail Share — 信件一鍵轉成圖片，機密段落反白就塗黑">
+  <meta property="og:title" content="Gmail Share：信件一鍵轉成圖片，機密段落反白就塗黑">
   <meta property="og:description" content="把 Gmail 信件轉成精美可分享的 PNG，反白文字就能遮成純黑機密條。資料不離開你的電腦，MIT 開源。">
   <meta property="og:image" content="https://ivantw829.github.io/gmail-share/assets/og-image.png">
   <meta property="og:image:type" content="image/png">
@@ -29,16 +29,32 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Gmail Share：Gmail 信件一鍵轉成圖片，機密段落反白就塗黑。右側是一封電話與報價已被黑條遮蔽的信件示意。">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Gmail Share — 信件一鍵轉成圖片，機密段落反白就塗黑">
+  <meta name="twitter:title" content="Gmail Share：信件一鍵轉成圖片，機密段落反白就塗黑">
   <meta name="twitter:description" content="把 Gmail 信件轉成精美可分享的 PNG，反白文字就能遮成純黑機密條。資料不離開你的電腦，MIT 開源。">
   <meta name="twitter:image" content="https://ivantw829.github.io/gmail-share/assets/og-image.png">
   <meta name="twitter:image:alt" content="Gmail Share：Gmail 信件一鍵轉成圖片，機密段落反白就塗黑。">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Gmail Share",
+    "description": "把 Gmail 信件轉成圖片，並可遮蔽個資與機密段落的 Chrome 擴充功能。",
+    "url": "https://ivantw829.github.io/gmail-share/",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome",
+    "inLanguage": "zh-Hant-TW",
+    "license": "https://opensource.org/license/mit",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+  }
+  </script>
 
   <link rel="stylesheet" href="./styles.css">
 
   <script>
     (function () {
-      var saved = localStorage.getItem('gmail-share-docs-theme');
+      var saved = null;
+      try { saved = localStorage.getItem('gmail-share-docs-theme'); } catch (e) {}
       var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     })();
@@ -52,7 +68,7 @@
       <a href="#" class="brand" aria-label="Gmail Share 首頁">
         <img src="./assets/icon32.png" alt="" width="28" height="28">
         <span>Gmail Share</span>
-        <span class="version-tag">v0.2.1</span>
+        <span class="version-tag">v0.3.0</span>
       </a>
 
       <nav aria-label="主要導覽">
@@ -87,14 +103,14 @@
           <p class="hero-badge"><span class="seal-dot" aria-hidden="true"></span><span>開源 Chrome 擴充功能 · Manifest V3 · 資料不離開你的電腦</span></p>
           <h1>Gmail 信件<span class="highlight">一鍵轉成圖片</span><br>機密段落<span class="redacted-word" aria-label="已遮蔽">反白</span>就塗黑</h1>
           <p class="hero-lead">
-            要把一封信分享給別人，又不想露出電話、地址或報價？Gmail Share 在信件上加一顆按鈕，把信件排成精美的 PNG。反白任何文字或圖片，就會變成純黑的機密條，原文也會從圖片裡真正移除。
+            要把一封信分享給別人，又不想露出電話、地址或報價？Gmail Share 在信件上加一顆按鈕，把信件排成精美的 PNG。反白任何文字，就會變成純黑的機密條，原文也會從圖片裡真正移除。電話、地址這類個資，也可以一鍵標出來，確認後再遮蔽。
           </p>
           <div class="hero-cta">
             <a href="#install" class="btn btn-primary">免費安裝</a>
             <a href="https://github.com/ivantw829/gmail-share" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">前往 GitHub 原始碼</a>
           </div>
           <div class="hero-meta">
-            <span>三種版面主題</span>
+            <span>自動找出個資</span>
             <span>2 倍高解析 PNG</span>
             <span>可複製到剪貼簿</span>
             <span>MIT 開源授權</span>
@@ -115,21 +131,23 @@
             <article class="demo-mail" id="demo-mail">
               <h2 class="demo-subject">下週活動場地與報價確認</h2>
               <div class="demo-meta">
-                <span class="demo-avatar" aria-hidden="true">林</span>
+                <span class="demo-avatar" aria-hidden="true" data-noredact>林</span>
                 <div class="demo-who">
                   <b>林小姐</b> <span class="demo-muted">&lt;lin@example.com&gt;</span><br>
                   <span class="demo-muted">寄給 活動小組</span>
                 </div>
               </div>
               <p>大家好，場地已經確認，租金報價為新台幣 48,000 元，訂金請在週五前匯入。</p>
-              <p>現場聯絡人是我，手機 <span class="redact" data-group="pre" aria-label="已遮蔽">xxxxxxxxxxxx</span>，地址是台北市中正區範例路 1 號。</p>
+              <p>現場聯絡人是我，手機 0900-000-123，地址是台北市中正區範例路 1 號。</p>
               <p>有問題再跟我說，謝謝！</p>
             </article>
           </div>
           <div class="demo-foot">
-            <span class="hint">反白文字後按按鈕或 <kbd>R</kbd>，點黑條可取消。</span>
+            <span class="hint" id="demo-status" role="status">反白文字後按「遮蔽」或 <kbd>R</kbd>，點黑條可取消。</span>
             <span class="demo-actions">
-              <button type="button" class="btn btn-sm demo-redact-btn" id="demo-redact" disabled>遮蔽選取文字</button>
+              <button type="button" class="btn btn-sm demo-redact-btn" id="demo-redact" disabled>遮蔽</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="demo-scan">找出個資</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="demo-undo" disabled>復原</button>
               <button type="button" class="btn btn-sm btn-secondary" id="demo-reset">重來</button>
             </span>
           </div>
@@ -140,16 +158,16 @@
     <div class="disclaimer-strip">
       <div class="container disclaimer-inner">
         <span>本工具為<strong>非官方</strong>開源專案，與 Google 沒有隸屬、合作或背書關係。「Gmail」是 Google LLC 的商標，這裡只用來說明本工具適用的網站。</span>
-        <span>本專案由作者提出需求，程式碼、文件與測試由 Claude Opus 5.5 撰寫。</span>
+        <span>本專案由作者提出需求，程式碼、文件與測試由 Claude Opus 5.5 撰寫，0.3.0 版由 Claude Opus 5.6 改進。</span>
       </div>
     </div>
 
     <section id="how-it-works" class="section band">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">How It Works</span>
-          <h2>四個步驟，從信件到可分享的圖片</h2>
-          <p>不用另外截圖、不用開修圖軟體，也不用擔心忘記塗掉電話號碼。</p>
+          <span class="section-kicker">使用流程</span>
+          <h2>四個步驟，<span class="keep">從信件到可分享的圖片</span></h2>
+          <p>不用另外截圖，也不用開修圖軟體。</p>
         </div>
         <ol class="steps">
           <li class="step">
@@ -162,11 +180,11 @@
           </li>
           <li class="step">
             <h3>反白要遮蔽的地方</h3>
-            <p>在預覽中反白文字或圖片，按「遮蔽」或鍵盤 <kbd>R</kbd>，就會變成純黑機密條。點黑條可以取消。</p>
+            <p>在預覽中反白文字或點一下圖片，按「遮蔽」或鍵盤 <kbd>R</kbd>，就會變成純黑機密條。怕有遺漏，可以按「找出可能的個資」再檢查一次。</p>
           </li>
           <li class="step">
             <h3>下載或複製</h3>
-            <p>匯出 2 倍解析度的 PNG，可以直接下載，也可以複製到剪貼簿，貼到 LINE、Slack 或簡報裡。</p>
+            <p>匯出 2 倍解析度的 PNG，可以直接下載，也可以複製後貼到 LINE、Slack 或簡報裡。很長的信可以分成多張。</p>
           </li>
         </ol>
       </div>
@@ -175,12 +193,12 @@
     <section class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Screenshot</span>
+          <span class="section-kicker">編輯器</span>
           <h2>實際的編輯畫面</h2>
-          <p>左邊是即時預覽，所見即所得；右邊是主題、顯示內容、遮蔽與匯出的設定。</p>
+          <p>左邊是即時預覽，匯出的圖片會和預覽一樣，右邊是主題、顯示內容、遮蔽與匯出的設定。</p>
         </div>
         <figure class="screenshot">
-          <img src="./assets/screenshot-editor.jpg" alt="Gmail Share 編輯器畫面：紙張主題的信件預覽，主旨、寄件人 Email、金額、電話與地址都已遮成黑條，右側是主題、寬度、顯示內容與匯出按鈕" width="2720" height="1720" loading="lazy">
+          <img src="./assets/screenshot-editor.webp" alt="Gmail Share 編輯器畫面：紙張主題的信件預覽，姓名、Email、電話與地址已遮成黑條，金額以黃色標示為可能的個資，右側是主題、寬度、顯示內容、遮蔽與匯出的設定" width="2880" height="2160" loading="lazy">
           <figcaption>示範信件為虛構內容。</figcaption>
         </figure>
       </div>
@@ -189,64 +207,58 @@
     <section id="features" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Features</span>
-          <h2>分享信件時會在意的細節，都處理好了</h2>
-          <p>遮蔽不只是在上面畫一條黑線，而是把原文換掉，連圖片裡也找不回來。</p>
+          <span class="section-kicker">功能特色</span>
+          <h2>遮蔽、檢查、匯出，在同一個畫面完成</h2>
         </div>
-        <div class="features-grid">
-          <article class="feature-card">
-            <span class="feature-icon" aria-hidden="true">✎</span>
-            <h3>三種版面主題</h3>
-            <p>米白紙張配襯線字的「紙張」、適合社群分享的「深色」，以及乾淨的「仿 Gmail 原樣」。</p>
+        <div class="highlights">
+          <article class="highlight-item">
+            <div class="highlight-text">
+              <h3>原文真的被移除</h3>
+              <p>黑條不是畫在文字上面，裡面的文字已經換成佔位字元，連結裡藏的網址也會拿掉，所以從圖片和頁面都找不回原文。同一個名字或號碼出現好幾次時，遮了一處就能把其他相同的文字一起遮住。</p>
+            </div>
+            <div class="highlight-visual" aria-hidden="true">
+              <p>聯絡窗口：<mark class="v-select">王小明</mark>，</p>
+              <p class="v-arrow">↓</p>
+              <p>聯絡窗口：<span class="v-bar">口口口</span>，</p>
+              <p><span class="v-bar">口口口</span> 敬上</p>
+            </div>
           </article>
-          <article class="feature-card">
-            <span class="feature-icon" aria-hidden="true">▮</span>
-            <h3>反白就遮蔽</h3>
-            <p>可以跨段落、跨表格選取，主旨、寄件人、Email 和日期也都能遮。同一次選取的黑條算一組，點一下就整組取消。</p>
+          <article class="highlight-item">
+            <div class="highlight-text">
+              <h3>幫你找出可能的個資</h3>
+              <p>按一下就會標出電話、Email、身分證字號、信用卡號、帳號、地址和金額，由你確認後才遮蔽，比對全部在本機進行。規則只認得常見格式，可能漏掉或誤判，匯出前還是要自己看過一次。</p>
+            </div>
+            <div class="highlight-visual" aria-hidden="true">
+              <p>報價 <mark class="v-pii">48,000 元</mark></p>
+              <p>手機 <mark class="v-pii">0900-000-123</mark></p>
+              <p>地址 <mark class="v-pii">台北市中正區範例路 1 號</mark></p>
+            </div>
           </article>
-          <article class="feature-card">
-            <span class="feature-icon" aria-hidden="true">⛨</span>
-            <h3>原文真的被移除</h3>
-            <p>遮蔽時，黑條裡的文字會被換成佔位字元，原文只留在編輯器的記憶體裡。不會因為透明度、字型或複製文字而外洩。</p>
-          </article>
-          <article class="feature-card">
-            <span class="feature-icon" aria-hidden="true">▣</span>
-            <h3>圖片也能遮</h3>
-            <p>選取範圍包含圖片時，整張圖片會換成同樣大小的黑色方塊，適合遮掉簽名檔、名片或截圖。</p>
-          </article>
-          <article class="feature-card">
-            <span class="feature-icon" aria-hidden="true">⤓</span>
-            <h3>高解析下載與複製</h3>
-            <p>以 2 倍解析度輸出，在手機和高解析螢幕上一樣清楚。也能一鍵複製到剪貼簿，直接貼進聊天室。</p>
-          </article>
-          <article class="feature-card">
-            <span class="feature-icon" aria-hidden="true">⌗</span>
-            <h3>檔名不洩漏主旨</h3>
-            <p>下載檔名預設用信件主旨，但只要主旨裡有任何遮蔽，就會改用 <code>gmail-share_時間</code>，避免從檔名看出被遮的內容。</p>
-          </article>
-          <article class="feature-card">
-            <span class="feature-icon" aria-hidden="true">❝</span>
-            <h3>引用的舊信自動收合</h3>
-            <p>回信底下一長串的引用內容預設隱藏，需要時再勾選顯示，圖片不會被舊信撐得又長又亂。</p>
-          </article>
-          <article class="feature-card">
-            <span class="feature-icon" aria-hidden="true">◫</span>
-            <h3>圖片不會破圖</h3>
-            <p>信件裡的圖片和寄件人頭像會先轉存成內嵌資料，匯出時不會因為跨網域限制變成空白；真的抓不到時會顯示佔位框。</p>
-          </article>
-          <article class="feature-card">
-            <span class="feature-icon" aria-hidden="true">⚙</span>
-            <h3>記住你的偏好</h3>
-            <p>主題、寬度與顯示選項會記在本機，下次開啟直接套用。</p>
+          <article class="highlight-item">
+            <div class="highlight-text">
+              <h3>長信也能清楚匯出</h3>
+              <p>圖片以 2 倍解析度輸出，在手機和高解析螢幕上一樣清楚。很長的信可以切成多張，切點會避開文字和圖片，不會為了塞進一張圖而縮小變模糊。</p>
+            </div>
+            <div class="highlight-visual v-pages" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </div>
           </article>
         </div>
+        <dl class="feature-list">
+          <div><dt>三種主題、三種寬度</dt><dd>米白信紙配襯線字的「紙張」、「深色」，以及仿 Gmail 的「原樣」。</dd></div>
+          <div><dt>復原與重做</dt><dd>遮錯或取消錯了，按 <kbd>⌘Z</kbd> 或 <kbd>Ctrl+Z</kbd> 就能救回來。</dd></div>
+          <div><dt>圖片也能遮</dt><dd>點一下圖片就能選取，遮蔽後換成同樣大小的黑色方塊。</dd></div>
+          <div><dt>圖片不會破圖</dt><dd>信件裡的圖片與背景會先轉存成內嵌資料，真的抓不到時顯示佔位框。</dd></div>
+          <div><dt>引用的舊信自動收合</dt><dd>回信底下的引用內容預設隱藏，需要時再勾選顯示。</dd></div>
+          <div><dt>檔名不洩漏主旨</dt><dd>主旨裡有任何遮蔽時，檔名會改用 <code>gmail-share_時間</code>。</dd></div>
+        </dl>
       </div>
     </section>
 
     <section id="install" class="section">
       <div class="container section-grid">
         <div class="section-header">
-          <span class="section-kicker">Installation</span>
+          <span class="section-kicker">安裝教學</span>
           <h2>下載後載入 Chrome</h2>
           <p>目前還沒有上架 Chrome 線上應用程式商店，請從 GitHub 下載已建置好的版本，用「載入未封裝項目」安裝。</p>
           <a href="https://github.com/ivantw829/gmail-share/releases/latest" class="btn btn-primary" target="_blank" rel="noopener noreferrer">下載最新版</a>
@@ -284,7 +296,7 @@
           </ol>
 
           <div class="callout">
-            <strong>想從原始碼建置？</strong>需要 Node.js 20 以上：
+            <strong>想從原始碼建置？</strong>需要 Node.js 22.22 以上：
             <div class="code-block">
               <pre><code id="build-cmd">git clone https://github.com/ivantw829/gmail-share.git
 cd gmail-share
@@ -301,7 +313,7 @@ npm run build</code></pre>
     <section id="privacy" class="section section-alt">
       <div class="container section-grid">
         <div class="section-header">
-          <span class="section-kicker">Privacy</span>
+          <span class="section-kicker">隱私安全</span>
           <h2>信件內容不會離開你的電腦</h2>
           <p>沒有伺服器、不需要帳號，也不會把信件傳到任何地方。</p>
         </div>
@@ -316,7 +328,11 @@ npm run build</code></pre>
           </div>
           <div class="privacy-item">
             <h3>權限盡量少</h3>
-            <p><code>storage</code> 暫存信件與偏好設定、<code>downloads</code> 下載 PNG、<code>clipboardWrite</code> 複製圖片。網站權限只用在 Gmail 本身，以及以你的登入狀態讀取信件裡的圖片（Google 的圖片網域）。</p>
+            <p><code>storage</code> 暫存信件與偏好設定、<code>downloads</code> 下載 PNG、<code>clipboardWrite</code> 複製圖片。網站權限只有 Gmail 和 Google 的圖片網域（<code>googleusercontent.com</code>、<code>gstatic.com</code>），用來以你的登入狀態讀取信件裡的圖片。</p>
+          </div>
+          <div class="privacy-item">
+            <h3>編輯器不能對外連線</h3>
+            <p>編輯器頁面設有內容安全政策（CSP），對外的連線請求會由 Chrome 直接擋下，不是只靠程式自律。</p>
           </div>
           <div class="privacy-item">
             <h3>開源可檢查</h3>
@@ -329,15 +345,17 @@ npm run build</code></pre>
     <section class="section">
       <div class="container section-grid">
         <div class="section-header">
-          <span class="section-kicker">Limitations</span>
-          <h2>使用限制</h2>
-          <p>先說清楚目前做不到的事。</p>
+          <span class="section-kicker">使用限制</span>
+          <h2>目前做不到的事</h2>
+          <p>安裝前可以先看看，是否符合你的需要。</p>
         </div>
         <div class="section-body table-wrap">
           <table>
             <tbody>
               <tr><th scope="row">支援範圍</th><td>Gmail 網頁版（<code>mail.google.com</code>）的單封信件。不支援 Gmail App、Outlook 等其他信箱。</td></tr>
               <tr><th scope="row">收件人</th><td>只抓得到信件標頭顯示的「寄給」名單，副本（CC）、密件副本不會出現在圖片上。</td></tr>
+              <tr><th scope="row">找出個資</th><td>用規則比對台灣常見的格式，認不出姓名，也可能漏掉或誤判，不能取代人工檢查。</td></tr>
+              <tr><th scope="row">長信</th><td>單張圖片的高度上限是 16,384 px，超過時會自動分成多張下載，無法直接複製到剪貼簿。</td></tr>
               <tr><th scope="row">深色主題</th><td>會把信件原本的文字與背景顏色統一改成主題色，電子報類的花俏排版會變得比較樸素。</td></tr>
               <tr><th scope="row">Gmail 改版</th><td>Gmail 的頁面結構不是公開 API，改版後按鈕可能消失或抓錯內容，需要更新 <code>src/content/gmail-selectors.ts</code>。遇到時請回報。</td></tr>
               <tr><th scope="row">瀏覽器</th><td>在 Google Chrome 上開發與測試。Edge、Brave、Arc 等 Chromium 瀏覽器理論上可用，但沒有測過。</td></tr>
@@ -350,17 +368,20 @@ npm run build</code></pre>
     <section id="faq" class="section section-alt">
       <div class="container section-grid">
         <div class="section-header">
-          <span class="section-kicker">FAQ</span>
           <h2>常見問題</h2>
         </div>
         <div class="section-body faq-list">
           <details>
             <summary>遮蔽過的內容，有辦法從圖片還原嗎？</summary>
-            <p>不行。遮蔽時原文就已經從預覽的 DOM 中換成佔位字元，匯出的 PNG 是由這個畫面產生的，圖片裡只有黑色方塊，沒有原文的任何資訊。黑條的長度會大致對應原文長度，如果連字數都不想透露，可以多選一些前後文一起遮。</p>
+            <p>不行。遮蔽時原文就已經從頁面中換成佔位字元，匯出的 PNG 是由這個畫面產生的，圖片裡只有黑色方塊。不過黑條的長度會大致對應原文長度，如果連字數都不想透露，可以多選一些前後文一起遮。</p>
+          </details>
+          <details>
+            <summary>按了「找出可能的個資」，還需要自己檢查嗎？</summary>
+            <p>需要。這個功能用固定的規則比對常見格式，認不出姓名、公司名稱或沒寫完整的地址，也可能把一般數字當成個資。建議先用它抓出明顯的項目，匯出前再從頭看過一次。</p>
           </details>
           <details>
             <summary>信件會被上傳到哪裡嗎？</summary>
-            <p>不會。Gmail Share 沒有自己的伺服器，信件內容只在你的瀏覽器裡處理。唯一的網路請求是以你的登入狀態讀取信件裡的圖片，和你在 Gmail 裡看信時載入的是同一批圖片。</p>
+            <p>不會。Gmail Share 沒有自己的伺服器，信件內容只在你的瀏覽器裡處理。唯一的網路請求發生在你按下「分享成圖片」時，會以你的登入狀態讀取信件裡的圖片，和你在 Gmail 看信時載入的是同一批。</p>
           </details>
           <details>
             <summary>為什麼按了按鈕沒反應，或是找不到按鈕？</summary>
@@ -385,7 +406,7 @@ npm run build</code></pre>
     <section id="sponsor" class="section">
       <div class="container section-grid">
         <div class="section-header">
-          <span class="section-kicker">Sponsor</span>
+          <span class="section-kicker">贊助</span>
           <h2>覺得 Gmail Share 好用嗎？</h2>
         </div>
         <div class="section-body sponsor-body">
@@ -418,10 +439,11 @@ npm run build</code></pre>
         <a href="https://github.com/ivantw829/gmail-share/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 授權</a>
         <a href="https://me.asdtw.org/sponsor" target="_blank" rel="noopener noreferrer">贊助作者</a>
       </nav>
-      <p class="footer-note">以 MIT 授權開源，依「現狀」提供，不附任何保證。非官方工具，與 Google 無關；Gmail 是 Google LLC 的商標。</p>
+      <p class="footer-note">以 MIT 授權開源，依「現狀」提供，不附任何保證。非官方工具，與 Google 無關，Gmail 是 Google LLC 的商標。</p>
     </div>
   </footer>
 
   <script src="./app.js"></script>
+  <script src="./demo.js"></script>
 </body>
 </html>
