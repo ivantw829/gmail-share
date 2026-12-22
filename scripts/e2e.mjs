@@ -80,7 +80,7 @@ try {
     assert.ok(!(await html()).includes('王小明'));
   });
 
-  await step('復原與重做快捷鍵', async () => {
+  await step('復原與重做快速鍵', async () => {
     await press('z', 'KeyZ', 4);
     assert.equal(await count(), '已遮蔽 1 處');
     await press('z', 'KeyZ', 4);
