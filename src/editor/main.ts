@@ -6,7 +6,8 @@ import './themes/gmail.css';
 
 import type { EmailData } from '../shared/types';
 import { copyPng, downloadPng, renderPng } from './export';
-import { Redactor, REDACT_CLASS } from './redact';
+import { Redactor } from './redact';
+import { REDACT_CLASS } from './text-index';
 import { DEFAULT_SETTINGS, applySettings, renderEmail, type Settings } from './render';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -105,7 +106,7 @@ function refreshRedactUi() {
 function redactSelection() {
   const range = currentRange();
   if (!redactor?.canRedact(range)) return;
-  const made = redactor.redactRange(range);
+  const made = redactor.redactRange(range!);
   getSelection()?.removeAllRanges();
   if (!made) toast('選取的範圍沒有可遮蔽的內容');
   refreshRedactUi();

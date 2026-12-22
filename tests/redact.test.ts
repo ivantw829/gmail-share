@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { Redactor, maskText } from '../src/editor/redact';
+import { MASK } from '../src/editor/text-index';
 
 let root: HTMLElement;
 let r: Redactor;
@@ -87,5 +88,106 @@ describe('Redactor', () => {
     r.redactRange(rangeOf(p, 0, p, p.childNodes.length));
     expect(root.querySelectorAll('.redact .redact')).toHaveLength(0);
     expect(r.count).toBe(2);
+  });
+
+  it('選取範圍超出信件時，只遮蔽信件內的部分', () => {
+    const b = document.getElementById('b')!.lastChild!;
+    const outside = document.getElementById('outside')!;
+    const range = rangeOf(b, 0, outside.firstChild!, 1);
+    expect(r.canRedact(range)).toBe(true);
+    expect(r.redactRange(range)).toBe(2); // 「信義區」與圖片
+    expect(outside.textContent).toBe('外部');
+
+    r.clear();
+    const all = document.createRange();
+    all.selectNodeContents(document.body);
+    r.redactRange(all);
+    expect(r.index().text.replaceAll(MASK, '').trim()).toBe('');
+  });
+});
+
+describe('復原與重做', () => {
+  it('可以逐步回到任何狀態，包含圖片與跨段落的遮蔽', () => {
+    const states = [root.innerHTML];
+    const strip = (html: string) => html.replace(/ data-rid="\d+"/g, '');
+    const save = () => states.push(root.innerHTML);
+
+    const a = document.getElementById('a')!.firstChild!;
+    r.redactRange(rangeOf(a, 5, document.getElementById('b')!.lastChild!, 2));
+    save();
+    const h1 = root.querySelector('h1')!.firstChild!;
+    r.redactRange(rangeOf(h1, 3, h1, 5));
+    save();
+    r.redactRange(rangeOf(root, 3, root, 4)); // 圖片
+    save();
+    r.unredact('g1');
+    save();
+    r.clear();
+    save();
+
+    for (let i = states.length - 2; i >= 0; i--) {
+      expect(r.undo()).toBe(true);
+      expect(strip(root.innerHTML)).toBe(strip(states[i]));
+    }
+    expect(r.undo()).toBe(false);
+    for (let i = 1; i < states.length; i++) {
+      expect(r.redo()).toBe(true);
+      expect(strip(root.innerHTML)).toBe(strip(states[i]));
+    }
+    expect(r.canRedo).toBe(false);
+  });
+
+  it('復原之後再遮蔽，重做紀錄會清空', () => {
+    const a = document.getElementById('a')!.firstChild!;
+    r.redactRange(rangeOf(a, 0, a, 2));
+    r.undo();
+    expect(r.canRedo).toBe(true);
+    const h1 = root.querySelector('h1')!.firstChild!;
+    r.redactRange(rangeOf(h1, 0, h1, 2));
+    expect(r.canRedo).toBe(false);
+  });
+});
+
+describe('遮蔽相同文字', () => {
+  beforeEach(() => {
+    root.innerHTML = '<h1>給王小明的報價</h1><p id="a">王小明您好</p><p><b>王小</b>明與王大明</p><p>Lin、Linux、LIN、Lin</p><p>48,000 與 148,000 與 48,000</p>';
+  });
+  const redactFirst = (text: string) => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const i = n.textContent!.indexOf(text);
+      if (i >= 0) return r.redactRange(rangeOf(n, i, n, i + text.length));
+    }
+  };
+
+  it('找到其他位置（包含跨標籤的），一次遮蔽並可一步復原', () => {
+    redactFirst('王小明');
+    const same = r.sameAsLast();
+    expect(same).toHaveLength(2);
+    expect(r.redactSpans(same)).toBe(2);
+    expect(root.textContent).not.toMatch(/王小|小明/);
+    expect(root.textContent).toContain('王大明');
+    expect(r.count).toBe(3);
+    r.undo();
+    expect(r.count).toBe(1);
+  });
+
+  it('英數字要整個詞相符', () => {
+    redactFirst('Lin');
+    expect(r.sameAsLast()).toHaveLength(1);
+    redactFirst('48,000');
+    expect(r.sameAsLast()).toHaveLength(1);
+  });
+
+  it('單一字或只有標點時不提示', () => {
+    redactFirst('王');
+    expect(r.sameAsLast()).toEqual([]);
+  });
+
+  it('同一段文字裡的多個位置都能正確遮蔽', () => {
+    root.innerHTML = '<p>甲乙 丙丁 甲乙 丙丁 甲乙</p>';
+    redactFirst('甲乙');
+    r.redactSpans(r.sameAsLast());
+    expect(root.textContent).toBe('口口 丙丁 口口 丙丁 口口');
   });
 });
