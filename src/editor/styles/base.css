@@ -1,5 +1,7 @@
-/* 所有主題共用的版面結構（會出現在匯出圖片中） */
+/* 所有主題共用的版面結構。匯出時會連同主題樣式一起放進圖片，所以這裡不能依賴 ui.css */
 .frame {
+  box-sizing: border-box;
+  color-scheme: light;
   --font: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   --bg: #fff;
   --surface: #fff;
@@ -21,7 +23,7 @@
 
 .meta { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 12px; }
 .avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; display: block; }
-.avatar-letter { display: grid; place-items: center; color: #fff; font-size: 18px; font-weight: 600; }
+.avatar-letter { user-select: none; -webkit-user-select: none; display: grid; place-items: center; color: #fff; font-size: 18px; font-weight: 600; }
 .who { min-width: 0; line-height: 1.5; }
 .from-name { font-weight: 600; font-size: 15px; }
 .email { color: var(--muted); font-size: 13px; }
@@ -69,8 +71,13 @@
   background: #000 !important;
   border-radius: 3px;
 }
-.frame:not(.exporting) .redact,
-.frame:not(.exporting) .redact-img { cursor: pointer; }
-.frame:not(.exporting) .redact:hover,
-.frame:not(.exporting) .redact-img:hover { outline: 2px solid #ff4d4f; outline-offset: 1px; }
-.frame:not(.exporting) .mail ::selection { background: rgb(255 77 79 / .3); }
+.frame:not(.hide-avatar) .redact-img.avatar { display: block; border-radius: 50%; }
+.frame .avatar-hidden { background: #000 !important; }
+
+/* 編輯時的提示，匯出前會加上 .exporting 拿掉 */
+.frame:not(.exporting) :is(.redact, .redact-img, .mail img) { cursor: pointer; }
+.frame:not(.exporting) :is(.redact, .redact-img):is(:hover, :focus-visible) { outline: 2px solid #e0473c; outline-offset: 1px; }
+.frame.exporting :is(.redact, .redact-img) { outline: none; }
+.frame:not(.exporting) .mail ::selection { background: rgb(224 71 60 / .3); }
+::highlight(pii) { background-color: rgb(255 190 0 / .5); }
+::highlight(same) { background-color: rgb(224 71 60 / .3); }

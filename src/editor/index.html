@@ -7,63 +7,89 @@
     <link rel="icon" href="/icons/icon48.png" />
   </head>
   <body>
-    <main class="stage" id="stage">
+    <main class="stage" id="stage" tabindex="-1" aria-label="信件預覽">
       <div class="frame" id="frame" data-theme="paper">
         <p class="loading">正在載入信件…</p>
       </div>
     </main>
 
-    <aside class="panel">
-      <header class="panel-head">
-        <img src="/icons/icon48.png" alt="" width="28" height="28" />
-        <h1>Gmail Share</h1>
-      </header>
+    <aside class="panel" aria-label="設定">
+      <div class="panel-scroll">
+        <header class="panel-head">
+          <img src="/icons/icon48.png" alt="" width="28" height="28" />
+          <h1>Gmail Share</h1>
+        </header>
 
-      <section>
-        <h2>主題</h2>
-        <div class="themes" id="themes" role="radiogroup" aria-label="主題">
-          <button type="button" data-theme="paper"><i class="sw sw-paper"></i>紙張</button>
-          <button type="button" data-theme="dark"><i class="sw sw-dark"></i>深色</button>
-          <button type="button" data-theme="gmail"><i class="sw sw-gmail"></i>原樣</button>
+        <fieldset>
+          <legend>主題</legend>
+          <div class="themes">
+            <label><input type="radio" name="theme" value="paper" /><i class="sw sw-paper"></i>紙張</label>
+            <label><input type="radio" name="theme" value="dark" /><i class="sw sw-dark"></i>深色</label>
+            <label><input type="radio" name="theme" value="gmail" /><i class="sw sw-gmail"></i>原樣</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>寬度</legend>
+          <div class="seg">
+            <label><input type="radio" name="width" value="640" />窄</label>
+            <label><input type="radio" name="width" value="820" />標準</label>
+            <label><input type="radio" name="width" value="1000" />寬</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>顯示內容</legend>
+          <div class="checks">
+            <label class="check"><input type="checkbox" data-opt="showAvatar" />寄件人頭像</label>
+            <label class="check"><input type="checkbox" data-opt="showEmail" />Email 地址</label>
+            <label class="check"><input type="checkbox" data-opt="showTo" />收件人</label>
+            <label class="check"><input type="checkbox" data-opt="showDate" />日期</label>
+            <label class="check"><input type="checkbox" data-opt="showQuote" />引用的舊信</label>
+            <label class="check"><input type="checkbox" data-opt="showWatermark" />底部浮水印</label>
+          </div>
+        </fieldset>
+
+        <section aria-labelledby="redact-title">
+          <h2 id="redact-title">遮蔽機密</h2>
+          <p class="hint">在預覽中<strong>反白文字</strong>或<strong>點一下圖片</strong>，再按「遮蔽」或鍵盤 <kbd>R</kbd>。點黑條可取消。</p>
+          <button type="button" class="btn ink" id="redact-btn" disabled>遮蔽選取內容</button>
+          <div class="row">
+            <button type="button" class="btn" id="undo-btn" title="復原（⌘Z / Ctrl+Z）" disabled>復原</button>
+            <button type="button" class="btn" id="redo-btn" title="重做（⌘⇧Z / Ctrl+Shift+Z）" disabled>重做</button>
+            <button type="button" class="btn" id="clear-btn" disabled>全部取消</button>
+          </div>
+          <p class="status" id="redact-count" role="status">尚未遮蔽任何內容</p>
+
+          <button type="button" class="btn" id="scan-btn" aria-expanded="false" aria-controls="scan-box" disabled>找出可能的個資</button>
+          <div class="scan" id="scan-box" hidden>
+            <div id="scan-list"></div>
+            <p class="hint" id="scan-note" role="status"></p>
+            <div class="row">
+              <button type="button" class="btn ink" id="scan-apply"></button>
+              <button type="button" class="btn" id="scan-close">關閉</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="export" aria-label="匯出">
+        <div class="seg">
+          <label><input type="radio" name="paged" value="0" />單張</label>
+          <label><input type="radio" name="paged" value="1" />長信分頁</label>
         </div>
-      </section>
-
-      <section>
-        <h2>寬度</h2>
-        <div class="seg" id="widths" role="radiogroup" aria-label="寬度">
-          <button type="button" data-width="640">窄</button>
-          <button type="button" data-width="820">標準</button>
-          <button type="button" data-width="1000">寬</button>
-        </div>
-      </section>
-
-      <section>
-        <h2>顯示內容</h2>
-        <label class="check"><input type="checkbox" data-opt="showAvatar" />寄件人頭像</label>
-        <label class="check"><input type="checkbox" data-opt="showEmail" />Email 地址</label>
-        <label class="check"><input type="checkbox" data-opt="showTo" />收件人</label>
-        <label class="check"><input type="checkbox" data-opt="showDate" />日期</label>
-        <label class="check"><input type="checkbox" data-opt="showQuote" />引用的舊信件</label>
-        <label class="check"><input type="checkbox" data-opt="showWatermark" />底部浮水印</label>
-      </section>
-
-      <section>
-        <h2>遮蔽機密</h2>
-        <p class="hint">在左側預覽中<strong>反白文字或圖片</strong>，再按「遮蔽」或鍵盤 <kbd>R</kbd>。點一下黑條可取消。</p>
-        <div class="row">
-          <button type="button" class="btn" id="redact-btn" disabled>遮蔽選取內容</button>
-          <button type="button" class="btn ghost" id="clear-btn" disabled>全部取消</button>
-        </div>
-        <p class="hint" id="redact-count">尚未遮蔽任何內容</p>
-      </section>
-
-      <section class="export">
         <button type="button" class="btn primary" id="download-btn" disabled>下載 PNG</button>
         <button type="button" class="btn" id="copy-btn" disabled>複製圖片</button>
+        <p class="status" id="export-note" role="status"></p>
       </section>
     </aside>
 
-    <button type="button" class="float-redact" id="float-redact" hidden>■ 遮蔽</button>
+    <button type="button" class="float-redact" id="float-redact" hidden>遮蔽</button>
+    <div class="same-bar" id="same-bar" role="status" hidden>
+      <span id="same-text"></span>
+      <button type="button" id="same-apply">一併遮蔽</button>
+      <button type="button" class="quiet" id="same-skip">略過</button>
+    </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script type="module" src="./main.ts"></script>

@@ -1,5 +1,6 @@
 import DOMPurify from 'dompurify';
 import type { EmailData, Person } from '../shared/types';
+import { REDACT_CLASS, SKIP_ATTR } from './text-index';
 
 export interface Settings {
   theme: 'paper' | 'dark' | 'gmail';
@@ -10,6 +11,8 @@ export interface Settings {
   showDate: boolean;
   showQuote: boolean;
   showWatermark: boolean;
+  /** 匯出時切成多張 */
+  paged: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -21,6 +24,7 @@ export const DEFAULT_SETTINGS: Settings = {
   showDate: true,
   showQuote: false,
   showWatermark: false,
+  paged: false,
 };
 
 /** 各家郵件軟體的引用區塊。Gmail 會在 id 前面加上前綴，所以用結尾比對 */
@@ -43,15 +47,22 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
   return e;
 }
 
+/** 頭像字母不放進遮蔽範圍，由 syncAvatar 跟著寄件人名字一起隱藏 */
+const avatarLetters = new WeakMap<Element, string>();
+
 function avatar(data: EmailData): HTMLElement {
   if (data.avatar) {
     const img = el('img', 'avatar');
     img.src = data.avatar;
     img.alt = '';
+    img.draggable = false;
     return img;
   }
   const name = data.from.name || data.from.email || '?';
-  const div = el('div', 'avatar avatar-letter', [...name.trim()][0]?.toUpperCase() ?? '?');
+  const letter = [...name.trim()][0]?.toUpperCase() ?? '?';
+  const div = el('div', 'avatar avatar-letter', letter);
+  div.setAttribute(SKIP_ATTR, '');
+  avatarLetters.set(div, letter);
   // 依名字固定取一個顏色
   let h = 0;
   for (const ch of name) h = (h * 31 + ch.codePointAt(0)!) % 360;
@@ -155,6 +166,15 @@ export function renderEmail(frame: HTMLElement, data: EmailData): HTMLElement {
   const footer = el('footer', 'watermark', '以 Gmail Share 製作');
   frame.append(mail, footer);
   return mail;
+}
+
+/** 寄件人名字被遮蔽時，頭像上的第一個字也要拿掉 */
+export function syncAvatar(mail: HTMLElement): void {
+  const div = mail.querySelector('.avatar-letter');
+  if (!div) return;
+  const hidden = !!mail.querySelector(`.from-name .${REDACT_CLASS}`);
+  div.textContent = hidden ? '' : avatarLetters.get(div)!;
+  div.classList.toggle('avatar-hidden', hidden);
 }
 
 /** 套用設定（只改 class 與屬性，不重新渲染，所以遮蔽不會消失） */

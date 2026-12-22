@@ -16,7 +16,7 @@
 }
 .frame[data-theme="dark"] .mail-head { padding-bottom: 20px; border-bottom: 1px solid var(--border); }
 /* 信件原本的淺色內嵌樣式在深色底上會看不清楚，統一改用主題色 */
-.frame[data-theme="dark"] .mail-body *:not(.redact):not(.redact-img):not(img) {
+.frame[data-theme="dark"] .mail-body :where(:not(.redact, .redact-img, img)) {
   color: inherit !important;
   background-color: transparent !important;
   border-color: var(--border) !important;
