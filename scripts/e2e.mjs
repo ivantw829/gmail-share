@@ -80,6 +80,12 @@ try {
     assert.ok(!(await html()).includes('王小明'));
   });
 
+  await step('遮蔽寄件人後，頭像照片變成純黑', async () => {
+    await editor.waitFor("document.querySelector('.meta img.avatar').naturalWidth === 1");
+    const bg = await editor.eval("getComputedStyle(document.querySelector('.meta img.avatar')).backgroundColor");
+    assert.equal(bg, 'rgb(0, 0, 0)');
+  });
+
   await step('復原與重做快速鍵', async () => {
     await press('z', 'KeyZ', 4);
     assert.equal(await count(), '已遮蔽 1 處');
@@ -161,6 +167,9 @@ try {
         const { data } = ctx.getImageData(x, y, Math.max(1, Math.floor((r.width - 6) * 2)), Math.max(1, Math.floor((r.height - 6) * 2)));
         for (let i = 0; i < data.length; i += 4) if (data[i] || data[i + 1] || data[i + 2]) { bad.push([x, y]); break; }
       }
+      const a = document.querySelector('.meta .avatar').getBoundingClientRect();
+      const mid = ctx.getImageData((a.left - base.left + a.width / 2) * 2, (a.top - base.top + a.height / 2) * 2, 1, 1).data;
+      if (mid[0] || mid[1] || mid[2]) bad.push('頭像');
       return bars > 10 ? bad : ['黑條太少', bars];
     })()`);
     assert.deepEqual(bad, []);
@@ -184,6 +193,13 @@ try {
     await setBody('<br><div class="gmail_quote">---------- Forwarded message ---------<p>轉寄的內容</p></div>');
     const page = await openEditor();
     assert.ok((await page.eval("document.querySelector('.mail-body').innerText")).includes('轉寄的內容'));
+    await page.send('Page.close');
+  });
+
+  await step('圖片一直沒有回應時，逾時後照樣開啟並顯示佔位框', async () => {
+    await setBody('<p>內文</p><img src="https://ci3.googleusercontent.com/hang.png">');
+    const page = await openEditor({ wait: 20_000 });
+    assert.equal(await page.eval("document.querySelectorAll('.img-placeholder').length"), 1);
     await page.send('Page.close');
   });
 

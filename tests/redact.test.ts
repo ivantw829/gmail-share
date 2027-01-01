@@ -174,9 +174,16 @@ describe('遮蔽相同文字', () => {
 
   it('英數字要整個詞相符', () => {
     redactFirst('Lin');
-    expect(r.sameAsLast()).toHaveLength(1);
+    expect(r.sameAsLast()).toHaveLength(2); // LIN 與 Lin，不含 Linux
     redactFirst('48,000');
     expect(r.sameAsLast()).toHaveLength(1);
+  });
+
+  it('英文不分大小寫，位置不會因為轉換而偏移', () => {
+    root.innerHTML = '<p>Ming İ MING ming Mingle</p>';
+    redactFirst('Ming');
+    expect(r.redactSpans(r.sameAsLast())).toBe(2);
+    expect(root.textContent).toBe('xxxx İ xxxx xxxx Mingle');
   });
 
   it('單一字或只有標點時不提示', () => {

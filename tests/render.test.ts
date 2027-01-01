@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { Redactor } from '../src/editor/redact';
-import { isOnlyQuoted, renderEmail } from '../src/editor/render';
+import { isOnlyQuoted, renderEmail, syncAvatar } from '../src/editor/render';
 import type { EmailData } from '../src/shared/types';
 
 const GIF = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
@@ -38,6 +38,25 @@ describe('遮蔽後不殘留原文', () => {
     expect(mail.outerHTML).not.toContain('secret');
     expect(mail.outerHTML).not.toContain('Boss');
     expect(mail.outerHTML).not.toContain('王小明');
+  });
+});
+
+describe('頭像跟著寄件人名字隱藏', () => {
+  it.each([['照片', GIF], ['字母', '']])('%s', (_kind, avatar) => {
+    const mail = renderEmail(frame, { ...email('<p>內文</p>'), avatar });
+    const node = mail.querySelector('.avatar')!;
+    const before = node.outerHTML;
+    const r = new Redactor(mail);
+    const range = document.createRange();
+    range.selectNodeContents(mail.querySelector('.from-name')!);
+    r.redactRange(range);
+    syncAvatar(mail);
+    expect(node.classList.contains('avatar-hidden')).toBe(true);
+    expect(node.textContent).toBe('');
+    expect(mail.outerHTML).not.toContain(GIF);
+    r.undo();
+    syncAvatar(mail);
+    expect(node.outerHTML).toBe(before);
   });
 });
 

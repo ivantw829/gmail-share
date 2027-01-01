@@ -47,6 +47,7 @@ export async function start(body) {
   async function intercept(session) {
     session.on('Fetch.requestPaused', ({ requestId, request }) => {
       const url = new URL(request.url);
+      if (url.pathname === '/hang.png') return; // 模擬一直沒有回應的圖片
       let reply = { code: 404 };
       if (url.host === 'mail.google.com') {
         reply = { code: 200, type: 'text/html; charset=utf-8', data: Buffer.from(url.pathname === '/mail/u/0/' ? gmailPage(body) : '') };
@@ -86,10 +87,11 @@ export async function start(body) {
       await loadGmail();
     },
     /** 按下「分享成圖片」，回傳新開的編輯器分頁 */
-    async openEditor({ width = 1440, height = 900, ...options } = {}) {
+    async openEditor({ width = 1440, height = 900, wait, ...options } = {}) {
       await gmail.eval("document.querySelector('.gms-btn').click()");
       const target = await chrome.findTarget(
         (t) => t.type === 'page' && t.url.includes(`${id}/src/editor`) && !seen.has(t.targetId),
+        wait,
       );
       seen.add(target.targetId);
       const page = await chrome.attach(target.targetId);

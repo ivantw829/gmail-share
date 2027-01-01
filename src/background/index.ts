@@ -32,10 +32,13 @@ async function shrink(blob: Blob): Promise<Blob> {
   }
 }
 
+/** 圖片抓太久就放棄，改顯示佔位框，避免一直停在「擷取中」 */
+const FETCH_TIMEOUT_MS = 10_000;
+
 async function fetchImage(url: string): Promise<FetchImageResult> {
   if (!isAllowedImageUrl(url)) return { ok: false };
   try {
-    const res = await fetch(url, { credentials: 'include' });
+    const res = await fetch(url, { credentials: 'include', signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
     if (!res.ok) return { ok: false };
     const blob = await res.blob();
     if (!blob.type.startsWith('image/')) return { ok: false };

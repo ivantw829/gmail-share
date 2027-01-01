@@ -80,9 +80,18 @@ export class TextIndex {
   }
 }
 
-/** 找出文字中所有相同的片段。英數字要整個詞相符，避免「Lin」選到「Linux」、「48,000」選到「148,000」 */
+/** 轉成小寫，但長度不變（少數字母的小寫會變長，保留原樣），位置才對得上 */
+function foldCase(s: string): string {
+  return s.replace(/\p{Lu}/gu, (ch) => {
+    const lower = ch.toLowerCase();
+    return lower.length === ch.length ? lower : ch;
+  });
+}
+
+/** 找出文字中所有相同的片段，不分大小寫。英數字要整個詞相符，避免「Lin」選到「Linux」、「48,000」選到「148,000」 */
 export function findSame(text: string, needle: string): Span[] {
-  const target = needle.trim();
+  const target = foldCase(needle.trim());
+  const haystack = foldCase(text);
   const ascii = !/[^ -~]/.test(target);
   if (target.length < (ascii ? 3 : 2) || target.includes(MASK) || !/[\p{L}\p{N}]/u.test(target)) return [];
 
@@ -90,7 +99,7 @@ export function findSame(text: string, needle: string): Span[] {
   const first = target[0];
   const last = target.at(-1)!;
   const out: Span[] = [];
-  for (let i = text.indexOf(target); i !== -1; i = text.indexOf(target, i + target.length)) {
+  for (let i = haystack.indexOf(target); i !== -1; i = haystack.indexOf(target, i + target.length)) {
     const end = i + target.length;
     const before = text.slice(Math.max(0, i - 2), i);
     const after = text.slice(end, end + 2);

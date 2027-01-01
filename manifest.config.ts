@@ -24,6 +24,7 @@ export default defineManifest<string>((env) => ({
   name: 'Gmail Share：信件轉圖片',
   description: '把 Gmail 信件轉成精美可分享的 PNG，並可遮蔽機密段落。',
   version: pkg.version,
+  minimum_chrome_version: '112', // storage.session 從這一版起才有 10 MB
   icons: {
     16: 'icons/icon16.png',
     32: 'icons/icon32.png',

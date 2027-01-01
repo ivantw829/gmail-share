@@ -19,6 +19,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run build
+      # 包含型別檢查與建置，使用 runner 內建的 Chrome
+      - run: npm run test:e2e
       # 首頁試玩區是打包後提交的，確認和原始碼一致
       - run: npm run build:site && git diff --exit-code docs/demo.js

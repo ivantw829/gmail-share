@@ -47,13 +47,17 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
   return e;
 }
 
-/** 頭像字母不放進遮蔽範圍，由 syncAvatar 跟著寄件人名字一起隱藏 */
-const avatarLetters = new WeakMap<Element, string>();
+/** 頭像（照片網址或名字首字）由 syncAvatar 跟著寄件人名字一起隱藏，原本的內容記在這裡 */
+const avatarContent = new WeakMap<Element, string>();
+
+/** 1×1 透明圖片，用來換掉被隱藏的頭像照片 */
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
 function avatar(data: EmailData): HTMLElement {
   if (data.avatar) {
     const img = el('img', 'avatar');
     img.src = data.avatar;
+    avatarContent.set(img, data.avatar);
     img.alt = '';
     img.draggable = false;
     return img;
@@ -62,7 +66,7 @@ function avatar(data: EmailData): HTMLElement {
   const letter = [...name.trim()][0]?.toUpperCase() ?? '?';
   const div = el('div', 'avatar avatar-letter', letter);
   div.setAttribute(SKIP_ATTR, '');
-  avatarLetters.set(div, letter);
+  avatarContent.set(div, letter);
   // 依名字固定取一個顏色
   let h = 0;
   for (const ch of name) h = (h * 31 + ch.codePointAt(0)!) % 360;
@@ -168,13 +172,15 @@ export function renderEmail(frame: HTMLElement, data: EmailData): HTMLElement {
   return mail;
 }
 
-/** 寄件人名字被遮蔽時，頭像上的第一個字也要拿掉 */
+/** 寄件人名字被遮蔽時，頭像的照片或第一個字也要拿掉 */
 export function syncAvatar(mail: HTMLElement): void {
-  const div = mail.querySelector('.avatar-letter');
-  if (!div) return;
+  const avatar = mail.querySelector('.avatar-letter, img.avatar');
+  if (!avatar) return; // 頭像已經單獨遮蔽
   const hidden = !!mail.querySelector(`.from-name .${REDACT_CLASS}`);
-  div.textContent = hidden ? '' : avatarLetters.get(div)!;
-  div.classList.toggle('avatar-hidden', hidden);
+  const content = avatarContent.get(avatar)!;
+  if (avatar instanceof HTMLImageElement) avatar.src = hidden ? BLANK : content;
+  else avatar.textContent = hidden ? '' : content;
+  avatar.classList.toggle('avatar-hidden', hidden);
 }
 
 /** 套用設定（只改 class 與屬性，不重新渲染，所以遮蔽不會消失） */
