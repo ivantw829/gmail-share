@@ -114,8 +114,12 @@ export async function launch() {
   }
 
   async function close() {
-    await send('Browser.close').catch(() => {});
-    await new Promise((r) => (child.exitCode === null ? child.once('exit', r) : r()));
+    const exited = new Promise((r) => (child.exitCode === null ? child.once('exit', r) : r()));
+    send('Browser.close').catch(() => {});
+    // Chrome 偶爾關不掉，等 5 秒就強制結束，測試才不會一直卡住
+    const timer = setTimeout(() => child.kill('SIGKILL'), 5000);
+    await exited;
+    clearTimeout(timer);
     rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   }
 
