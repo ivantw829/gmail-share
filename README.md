@@ -33,7 +33,7 @@ Gmail Share 是 Chrome 擴充功能。在 Gmail 開啟的信件上按「分享�
 
 > 這是**非官方**的開源專案，與 Google 沒有隸屬或合作關係，也未經 Google 認可。「Gmail」是 Google LLC 的商標，這裡只用來說明本工具適用的網站。
 >
-> **本專案由 Anthropic 的 Claude 開發。** 作者提供需求，程式碼、介面文字、圖示、文件與測試都由 Claude 在 Claude Code 中撰寫，0.1 到 0.2 版使用 Claude Opus 5.5，0.3.0 版使用 Claude Opus 5.6。詳見[關於這個專案的開發方式](#關於這個專案的開發方式)。
+> **本專案由 Anthropic 的 Claude 開發。** 作者提供需求，程式碼、介面文字、圖示、文件與測試都由 Claude 在 Claude Code 中撰寫，0.1 到 0.2 版使用 Claude Opus 5.5，0.3.0 版起使用 Claude Opus 5.6。詳見[關於這個專案的開發方式](#關於這個專案的開發方式)。
 
 ## 目錄
 
@@ -250,7 +250,7 @@ scripts/
 
 ## 關於這個專案的開發方式
 
-這個專案由 Anthropic 的 Claude 開發，透過 Claude Code 完成。0.1 到 0.2 版使用 **Claude Opus 5.5**（`claude-opus-5-5`），0.3.0 版的隱私加強、新功能、介面與網站改版使用 **Claude Opus 5.6**（`claude-opus-5-6`）。
+這個專案由 Anthropic 的 Claude 開發，透過 Claude Code 完成。0.1 到 0.2 版使用 **Claude Opus 5.5**（`claude-opus-5-5`），0.3.0 版起的隱私加強、新功能、介面與網站改版使用 **Claude Opus 5.6**（`claude-opus-5-6`）。
 
 - 作者提供的：需求，包括功能、版面風格、遮蔽方式、版本控制與授權
 - Claude 完成的：
